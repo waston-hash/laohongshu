@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>老红书 · 发现</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="穿搭、运动、武汉街头与餐桌上的故事，和老红书一起发现退休生活的乐趣。">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="style.css">
+<script defer src="notes.js"></script><script defer src="book.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<main id="home">
+<header>
+<div class="top">
+<button class="brand" aria-label="老红书首页">老红书</button>
+<nav id="channels"><button>关注</button><button class="current">发现</button><button>武汉</button></nav>
+<button class="search" aria-label="搜索" data-ico="search"></button>
+</div>
+<div id="searchbar" hidden><input type="search" placeholder="搜索笔记、作者、话题" aria-label="搜索笔记、作者、话题"><button>取消</button></div>
+<nav id="cats"></nav>
+</header>
+<section id="cards" aria-label="笔记列表"></section>
+<div id="empty" hidden><p></p><button>看看推荐</button></div>
+<div class="tail">老红书 · 已经到底啦</div>
+<footer class="homebar">
+<div>
+<button data-list="首页" data-ico="home">首页</button>
+<button data-list="收藏" data-ico="star">收藏</button>
+<a id="reportLink" href="#report" aria-label="阅读互动报道：镜头内外的晚年"><span>阅读互动报道</span><small>镜头内外的晚年</small></a>
+<button data-list="喜欢" data-ico="heart">喜欢</button>
+<button data-list="足迹" data-ico="time">足迹</button>
+</div>
+</footer>
+</main>
+<section id="detail" hidden aria-label="笔记详情">
+<header><button class="back" aria-label="返回首页" data-ico="back"></button><div id="owner"></div><button class="follow">关注</button></header>
+<article></article>
+<footer class="detailbar">
+<div><button class="say">说点什么…</button>
+<button data-action="like" aria-label="喜欢"></button><button data-action="star" aria-label="收藏"></button><button data-action="comment" aria-label="评论"></button><button data-action="share" aria-label="分享"></button>
+</div>
+</footer>
+</section>
+<dialog id="commentBox"><form>
+<div class="row"><strong>我的留言</strong><button type="button" aria-label="关闭留言" data-ico="x"></button></div>
+<div id="messages"></div>
+<textarea maxlength="500" rows="3" placeholder="说点什么…" aria-label="留言内容"></textarea>
+<div class="row"><small>仅保存在此浏览器</small><button class="send">保存</button></div>
+</form></dialog>
+<dialog id="copyBox"><strong>分享这篇笔记</strong><input readonly aria-label="笔记链接"><button>关闭</button></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
