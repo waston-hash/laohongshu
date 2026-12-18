@@ -144,7 +144,7 @@ function openReport(){
  reportFrame.id='reportFrame'
  reportFrame.title='镜头内外的晚年'
  reportFrame.setAttribute('allow','autoplay')
- reportFrame.srcdoc=window.inlineReport
+ reportFrame.src='report.html'
  document.title='镜头内外的晚年 · 老红书'
  document.documentElement.classList.add('report-open')
  $('#home').inert=true
