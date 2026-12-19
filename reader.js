@@ -54,6 +54,7 @@ $('#sound').onclick=async()=>{
 };
 function show(target){
  mode=target;
+ if(target!=='story') $('#edition').hidden=true;
  document.querySelectorAll('video').forEach(v=>v.pause());
  $('#type').hidden=target!=='story';
  $('#sound').hidden=target==='story';
@@ -85,7 +86,7 @@ function openPage(i,animate=true){
  copy.append(el('div','kicker',label(p,i)),el('h2','',p.title),el('p','',p.intro));
 
  copy.append(button('阅读本章',()=>read(i)));
- leaf.append(art(p),copy);
+ leaf.append(i===0?streetCover():art(p),copy);
  if(flip){
   old.getAnimations().forEach(a=>a.cancel());old.style.cssText='';
   leaves.replaceChildren(old,leaf);old.inert=true;
@@ -218,12 +219,24 @@ const inserts={
  92:frequency,116:social
 };
 const quotes=[2,10,43,59,64,77,102,122], bridges=[16,36,54];
+const edition=button('文字版',()=>{
+ illustrated=!illustrated;
+ read(0);
+},false);
+edition.id='edition';edition.hidden=true;
+$('#outline').before(edition);
+let illustrated=true;
 function read(i){
  const p=pages[i];page=i;chime();show('story');
+ const walk=i===0&&illustrated;
+ edition.hidden=i!==0;
+ edition.textContent=walk?'文字版':'长卷版';
  $('.bar b').textContent=number(i+1)+' / 07';
  const article=$('article'),text=el('div','text');
- text.append(el('div','kicker',label(p,i)),el('h2','',p.title));
+ article.classList.toggle('walk',walk);
+ if(!walk)text.append(el('div','kicker',label(p,i)),el('h2','',p.title));
  for(const [id,body] of Object.entries(p.body)){
+  if(walk&&Number(id)<=6)continue;
   const n=Number(id),para=el('p','passage',body);
   para.dataset.line=id;
   if(quotes.includes(n))para.classList.add('quote');
@@ -239,7 +252,8 @@ function read(i){
  const end=el('div','ending');
  end.append(button(i===last?'合卷 · 回到封面':'下一章 · '+(pages[i+1].name),()=>i===last?home():read(i+1)),
  button('返回书页',back,false));
- text.append(end);article.replaceChildren(art(p),text);
+ text.append(end);article.replaceChildren(walk?streetStory(p):art(p),text);
+ if(walk) bindStreet(article);
  article.focus({preventScroll:true});window.scrollTo(0,0);progress();observer?.disconnect();
  if('IntersectionObserver' in window&&!reduce.matches){
   observer=new IntersectionObserver(entries=>entries.forEach(e=>{
@@ -281,4 +295,5 @@ $('#shelf').addEventListener('touchend',e=>{
  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)openPage(page+(dx<0?1:-1));
  touch=null;
 },{passive:true});
-show('cover');
+if(location.hash==='#tuojie')read(0);
+else show('cover');
