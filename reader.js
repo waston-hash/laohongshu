@@ -53,7 +53,7 @@ $('#sound').onclick=async()=>{
  }catch(e){$('#sound').hidden=true}
 };
 function show(target){
- mode=target;
+ streetObserver?.disconnect();mode=target;
  if(target!=='story') $('#edition').hidden=true;
  document.querySelectorAll('video').forEach(v=>v.pause());
  $('#type').hidden=target!=='story';
@@ -236,8 +236,8 @@ function read(i){
  article.classList.toggle('walk',walk);
  if(!walk)text.append(el('div','kicker',label(p,i)),el('h2','',p.title));
  for(const [id,body] of Object.entries(p.body)){
-  if(walk&&Number(id)<=6)continue;
-  const n=Number(id),para=el('p','passage',body);
+  if(walk&&Number(id)<=14)continue;
+  const n=Number(id),para=el('p','passage',i===0?body.split('\n\n').map(t=>t.replaceAll('\n','')).join('\n\n'):body);
   para.dataset.line=id;
   if(quotes.includes(n))para.classList.add('quote');
   if(bridges.includes(n))para.classList.add('bridge');
