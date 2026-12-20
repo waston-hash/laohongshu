@@ -9,6 +9,7 @@
   modal.close();
  }
  document.querySelector('#watch').onclick=()=>{
+  if(!player.poster)player.poster=document.querySelector('#watch img').src;
   modal.showModal();
   if(!player.hasAttribute('src')||player.error){
    error.hidden=true;

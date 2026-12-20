@@ -61,7 +61,12 @@ function visibleNotes(){
 function card(n){
  const c=el('article','card');c.dataset.id=n.id
  const a=el('a');a.href='#note-'+n.id
- const cover=el('div','cover'),img=el('img');img.alt='';img.src=mediaPath(n.cover);img.loading=n.id<5?'eager':'lazy';cover.append(img)
+ const cover=el('div','cover'),img=el('img');img.alt=''
+ img.loading=n.id<5?'eager':'lazy'
+ img.fetchPriority=n.id<=2?'high':n.id>4?'low':'auto'
+ img.onerror=()=>{img.onerror=null;img.src=mediaPath(n.cover)}
+ img.src=mediaPath('fast/card-'+n.id+'.webp')
+ cover.append(img)
  if(n.sec||n.count>1){const b=el('span',n.sec?'badge movie':'badge');b.innerHTML=icon(n.sec?'play':'multi')+(n.sec?'00:'+n.sec:n.count);cover.append(b)}
  a.append(cover,el('h2','',label(n)));const line=el('div','by'),auth=el('a','author');auth.href=a.href;auth.append(avatar(n),el('span','',n.author))
  const fav=el('button','fav');fav.setAttribute('aria-label','喜欢 '+label(n));paint(fav,n,'like')
@@ -138,25 +143,20 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
 let reportFrame=null, beforeReport=0
 function openReport(){
  if(reportFrame)return
- if(!rendered||active)backHome()
+ if(active)backHome()
  beforeReport=scrollY
- reportFrame=el('iframe')
- reportFrame.id='reportFrame'
- reportFrame.title='镜头内外的晚年'
- reportFrame.setAttribute('allow','autoplay; fullscreen; picture-in-picture')
- reportFrame.allowFullscreen=true
- reportFrame.src='report.html?v=film1'
+ reportFrame=$('#reportFrame')||mountReport()
  document.title='镜头内外的晚年 · 老红书'
  document.documentElement.classList.add('report-open')
  $('#home').inert=true
- document.body.append(reportFrame)
 }
 function closeReport(){
  if(!reportFrame)return
- reportFrame.remove();reportFrame=null
+ reportFrame.remove();reportFrame=null;$('#entry')?.remove()
  document.documentElement.classList.remove('report-open')
  $('#home').inert=false;document.title='老红书 · 发现'
- masonry();scrollTo(0,beforeReport)
+ if(!rendered)render();else masonry()
+ scrollTo(0,beforeReport)
  $('#reportLink').focus({preventScroll:true})
 }
 function leaveReport(){
@@ -198,6 +198,10 @@ $('[data-action=share]').onclick=async()=>{
 }
 $('#copyBox button').onclick=()=>$('#copyBox').close()
 addEventListener('keydown',e=>{if(e.key==='Escape'&&reportFrame){leaveReport();return}if(e.key==='Escape'&&active&&!$('dialog[open]'))$('.back').click()})
+// A hash can change while the entry scripts download.
+if(location.hash!=='#report'){
+ $('#reportFrame')?.remove()
+ document.documentElement.classList.remove('report-open')
+ $('#entry')?.remove()
+}
 route()
-
-

@@ -54,6 +54,7 @@ $('#sound').onclick=async()=>{
 };
 function show(target){
  streetObserver?.disconnect();mode=target;
+ if(target==='cover')document.documentElement.classList.remove('direct-chapter');
  if(target!=='story') $('#edition').hidden=true;
  document.querySelectorAll('video').forEach(v=>v.pause());
  $('#type').hidden=target!=='story';
@@ -194,7 +195,7 @@ function album(person,files){
  const fig=el('figure','album'), strip=el('div','strip'),caption=el('figcaption'),index=el('span');
  for(const [i,file] of files.entries()){
   const img=el('img'),b=button('',()=>enlarge(img.src,img.alt),false);
-  img.alt=person+'的笔记照片 '+(i+1);img.src=file+'.jpg';img.loading='lazy';
+  img.alt=person+'的笔记照片 '+(i+1);img.loading='lazy';img.src=file+'.jpg';
   b.append(img);strip.append(b);
  }
  const current=()=>Math.round(strip.scrollLeft/(strip.clientWidth||1));
@@ -272,7 +273,13 @@ function progress(){
 function back(){chime();openPage(page,false)}
 function home(){observer?.disconnect();chime();show('cover')}
 document.title=B.title+'｜'+B.series;
-$('.sky').style.setProperty('--hero','url("'+B.cover+'")');
+const compactCover=matchMedia('(max-width:600px)');
+function chooseCover(){
+ const src=compactCover.matches&&B.cover==='ill-cover.webp'?'fast/cover.webp':B.cover;
+ $('.sky').style.setProperty('--hero','url("'+src+'")');
+}
+chooseCover();
+compactCover.addEventListener?.('change',chooseCover);
 $('h1').textContent=B.title;$('.eyebrow').textContent=B.subtitle;
 $('.heading p').textContent='';$('.begin small').textContent=B.note;
 function exitReader(){if(parent===window){location.href='./index.html';return}parent.postMessage('laohongshu:close-report','*')}

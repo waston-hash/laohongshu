@@ -93,7 +93,7 @@ dialog input,textarea{margin:15px 0}dialog small{color:#777}dialog p{font-size:1
 #cats{padding-inline:clamp(14px,5vw,23px)}
 .card h2{overflow-wrap:anywhere}
 
-#reportFrame{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;background:#f6eedc;z-index:100}
+#reportFrame{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;z-index:100}
 html.report-open,html.report-open body{overflow:hidden;overscroll-behavior:none}
 
 html.report-open #reportFrame{height:calc(100% - var(--reserve));height:calc(100dvh - var(--reserve));bottom:auto}
