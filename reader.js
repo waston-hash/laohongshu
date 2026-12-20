@@ -218,7 +218,7 @@ const inserts={
  65:()=>album('Cony姐姐',['3-0','3-1','3-2','3-3','7-0']),
  92:frequency,116:social
 };
-const quotes=[2,10,43,59,64,77,102,122], bridges=[16,36,54];
+const quotes=[2,10,43,59,64,77,102,122], bridges=[36,54];
 const edition=button('文字版',()=>{
  illustrated=!illustrated;
  read(0);

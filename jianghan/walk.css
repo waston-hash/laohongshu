@@ -98,6 +98,7 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
  .notes button{min-height:44px}
 }
 .walk .text{padding-top:0}
+.walk .ending:only-child{border-top:0;margin-top:0;padding-top:0}
 #zoom:has(img[src*="jianghan/v5/"]){background:var(--paper)}
 #zoom img[src*="jianghan/v5/"]{width:min(80vw,370px);padding:0 5% 5%}
 #zoom:has(img[src*="jianghan/v5/"]) button{background:var(--paper)}
