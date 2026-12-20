@@ -135,6 +135,7 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
 </style>
 <link rel="stylesheet" href="reading.css">
 <link rel="stylesheet" href="jianghan/walk.css?v=tuo5">
+<link rel="stylesheet" href="film.css?v=1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -146,7 +147,13 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
 <header><button id="home" aria-label="回到封面"><svg><use href="#icon-home"/></svg><span></span></button><button id="outline" aria-haspopup="dialog"><svg><use href="#icon-book"/></svg>目录</button><button id="type" hidden aria-label="放大字号" aria-pressed="false">大</button><button id="sound" aria-pressed="false" aria-label="开启声音"><svg><use href="#icon-sound"/></svg></button><button id="exitReader" title="返回老红书" aria-label="返回老红书"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
 <main id="cover">
   <div class="sky"></div>
-  <div class="heading"><div class="eyebrow"></div><h1></h1><p></p></div>
+  <div class="heading"><div class="eyebrow"></div><h1></h1><p></p>
+    <button id="watch" aria-label="观看纪录短片，6分32秒" aria-haspopup="dialog" aria-controls="cinema">
+      <img src="cover-still.jpg" alt="" width="1024" height="576">
+      <span class="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg></span>
+      <span class="film-label">观看短片</span><time datetime="PT6M31.5S">06:32</time>
+    </button>
+  </div>
   <div class="begin"><button class="primary" id="start"><svg><use href="#icon-book"/></svg>翻开故事</button><small></small></div>
 </main>
 <main id="library" hidden>
@@ -158,6 +165,18 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
   <article tabindex="-1"></article>
 </main>
 
+<dialog id="cinema" aria-labelledby="film-title">
+  <div class="film-head">
+   <b id="film-title">镜头内外的晚年</b>
+   <button id="film-close" aria-label="关闭视频，返回封面" autofocus>关闭 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <video id="cover-video" controls playsinline webkit-playsinline preload="none" poster="cover-still.jpg" data-src="cover-film.mp4" aria-label="镜头内外的晚年，纪录短片初剪版"></video>
+  <div class="film-foot">
+   <span id="film-status" role="status">初剪版</span>
+   <button id="film-read">翻开故事<svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+  </div>
+  <p id="film-error" hidden>视频加载失败，<a href="cover-film.mp4">直接打开视频</a> 或稍后再试。</p>
+</dialog>
 <dialog id="contents" aria-label="章节目录">
   <div class="dialogTop"><b>目录</b><button class="dismiss" aria-label="关闭目录">关闭 ×</button></div>
   <nav></nav>
@@ -166,5 +185,6 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
 <script src="manuscript.js?v=tuo5"></script>
 <script src="jianghan/walk.js?v=tuo5"></script>
 <script src="reader.js?v=tuo5"></script>
+<script src="film.js?v=1"></script>
 </body>
 </html>

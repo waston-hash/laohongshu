@@ -143,8 +143,9 @@ function openReport(){
  reportFrame=el('iframe')
  reportFrame.id='reportFrame'
  reportFrame.title='镜头内外的晚年'
- reportFrame.setAttribute('allow','autoplay')
- reportFrame.src='report.html?v=tuo5'
+ reportFrame.setAttribute('allow','autoplay; fullscreen; picture-in-picture')
+ reportFrame.allowFullscreen=true
+ reportFrame.src='report.html?v=film1'
  document.title='镜头内外的晚年 · 老红书'
  document.documentElement.classList.add('report-open')
  $('#home').inert=true
