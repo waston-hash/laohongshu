@@ -154,7 +154,7 @@ function addVoices(scene,body){
  const line=el('blockquote','c-answer');
  line.setAttribute('aria-live','polite');
  line.hidden=true;
- scene.append(el('small','c-question','点气泡读她的话'),line);
+ scene.append(el('small','c-question','点击气泡读她的话'),line);
  const topics=[['写作',61],['自由',69],['广告',70],['朋友',71]];
  const bubbles=topics.map(([title,id])=>{
   const quotes=body[id].match(/“[^”]+”/g);
