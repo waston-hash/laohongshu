@@ -87,7 +87,7 @@ function openPage(i,animate=true){
  copy.append(el('div','kicker',label(p,i)),el('h2','',p.title),el('p','',p.intro));
 
  copy.append(button('阅读本章',()=>read(i)));
- leaf.append(i===0?streetCover():art(p),copy);
+ leaf.append(i===0?streetCover():i===3?art({name:p.name,image:'cony/reading.webp'}):art(p),copy);
  if(flip){
   old.getAnimations().forEach(a=>a.cancel());old.style.cssText='';
   leaves.replaceChildren(old,leaf);old.inert=true;
@@ -219,25 +219,27 @@ const inserts={
  65:()=>album('Cony姐姐',['3-0','3-1','3-2','3-3','7-0']),
  92:frequency,116:social
 };
-const quotes=[2,10,43,59,64,77,102,122], bridges=[36,54];
+const quotes=[2,10,43,59,64,71,77,102,122], bridges=[36,54];
 const edition=button('文字版',()=>{
- illustrated=!illustrated;
- read(0);
+ illustrated[page]=!illustrated[page];
+ read(page);
 },false);
 edition.id='edition';edition.hidden=true;
 $('#outline').before(edition);
-let illustrated=true;
+const illustrated=[true,false,false,true];
 function read(i){
  const p=pages[i];page=i;chime();show('story');
- const walk=i===0&&illustrated;
- edition.hidden=i!==0;
+ const hasScroll=i===0||i===3;
+ const walk=hasScroll&&illustrated[i];
+ edition.hidden=!hasScroll;
  edition.textContent=walk?'文字版':'长卷版';
  $('.bar b').textContent=number(i+1)+' / 07';
  const article=$('article'),text=el('div','text');
  article.classList.toggle('walk',walk);
+ article.classList.toggle('cony',walk&&i===3);
  if(!walk)text.append(el('div','kicker',label(p,i)),el('h2','',p.title));
  for(const [id,body] of Object.entries(p.body)){
-  if(walk&&Number(id)<=14)continue;
+  if(walk&&(i===3||Number(id)<=14))continue;
   const n=Number(id),para=el('p','passage',i===0?body.split('\n\n').map(t=>t.replaceAll('\n','')).join('\n\n'):body);
   para.dataset.line=id;
   if(quotes.includes(n))para.classList.add('quote');
@@ -253,14 +255,16 @@ function read(i){
  const end=el('div','ending');
  end.append(button(i===last?'合卷 · 回到封面':'下一章 · '+(pages[i+1].name),()=>i===last?home():read(i+1)),
  button('返回书页',back,false));
- text.append(end);article.replaceChildren(walk?streetStory(p):art(p),text);
- if(walk) bindStreet(article);
+ text.append(end);
+ const scene=walk?(i===3?conyStory(p):streetStory(p)):art(p);
+ article.replaceChildren(scene,text);
+ if(walk&&i===0) bindStreet(article);
  article.focus({preventScroll:true});window.scrollTo(0,0);progress();observer?.disconnect();
  if('IntersectionObserver' in window&&!reduce.matches){
   observer=new IntersectionObserver(entries=>entries.forEach(e=>{
    if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}
   }));
-  text.querySelectorAll('figure,aside,.quote,.bridge').forEach(e=>observer.observe(e));
+  article.querySelectorAll('.text figure,.text aside,.text .quote,.text .bridge,.cony-reveal').forEach(e=>observer.observe(e));
  }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause())});
@@ -303,4 +307,5 @@ $('#shelf').addEventListener('touchend',e=>{
  touch=null;
 },{passive:true});
 if(location.hash==='#tuojie')read(0);
+else if(location.hash==='#cony')read(3);
 else show('cover');

@@ -1,0 +1,78 @@
+/* Chapter four, from the 1080px Cony illustration board. */
+article.cony{background:linear-gradient(90deg,#ede6e4,#fbf4e6 50%,#ede6e4)}
+.cony-paper{color:#221c21;background:var(--paper);isolation:isolate;overflow:hidden;font:600 clamp(17px,4vw,24px)/1.72 var(--serif);padding-bottom:6%;--violet:#79509a}
+.large .cony-paper{font-size:clamp(21px,5vw,29px)}
+.cony-paper :is(h2,p,div){scroll-margin-top:calc(var(--top) + 64px)}
+.cony-paper img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
+.cony-paper h2{margin:0 auto 2%;aspect-ratio:1080/475}
+.cony-paper p{position:relative;width:84%;margin:0 auto;text-align:justify;text-wrap:pretty;text-justify:inter-ideograph;line-break:strict;overflow-wrap:anywhere}
+.cony-paper p+p{margin-top:1.12em}
+.cony-paper strong{color:var(--violet);font-weight:inherit}
+.cony-paper>div{position:relative}
+.c-quote{display:grid;place-items:center}
+.c-quote blockquote{font-size:1.13em;letter-spacing:.04em;line-height:1.52;text-align:center;margin:0}
+.c-opener{margin:7% auto 0;background:url(quote.webp) center/100% 100% no-repeat;width:63%;padding:4.5% 2%;min-height:min(26vw,180px)}
+.c-quote .c-novel{position:absolute;left:-14%;bottom:-6%;width:24%}
+.c-quote .c-phone{position:absolute;width:23.5%;right:-24%;top:-25%}
+.c-steel{height:auto;aspect-ratio:1080/162}
+.c-steel img{width:27%;position:absolute;right:3%;bottom:12%}
+.c-photos{aspect-ratio:1080/1240;margin:2% 0 5%}
+.c-photos button{display:block;position:absolute;cursor:zoom-in;transition:transform .28s}
+.c-photos button:nth-child(1){width:53.8%;left:39.2%;top:1%;transform-origin:65% 28%}
+.c-photos button:nth-child(2){width:56.9%;left:3.6%;top:16%}
+.c-photos button:nth-child(3){width:53.2%;left:42.4%;top:43%}
+.c-photos button:is(:focus-visible,:hover){transform:translateY(-2%) scale(1.04);z-index:1}
+.c-desk,.c-reply,.c-writing,.c-suitcase,.c-gift{display:flex;align-items:flex-end}
+.c-desk{justify-content:space-between;margin:0 0 2%;aspect-ratio:1080/178}
+.c-desk img:first-child{width:12%;margin-left:2%}
+.c-desk img:last-child{width:17.6%}
+.c-spread{margin:auto;width:min(100%,72svh);padding-top:14%}
+.c-spread>.c-pen{width:26.9%;position:absolute;right:-7.5%;bottom:0;z-index:-1}
+.c-spread>.c-hello{position:absolute;top:2%;left:1%;width:16%}
+.c-book{position:relative;margin:0;font-family:var(--sans)}
+.c-book .c-binding{width:93.24%;aspect-ratio:1007/1060}
+.c-sheet{position:absolute;inset:0 auto auto 12%;width:79.8%;margin-top:1.35%;aspect-ratio:862/1028;touch-action:pan-y pinch-zoom;perspective:1200px;display:block}
+.c-leaf{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;background:linear-gradient(90deg,#e1d4c4,#f8efdf 2%,#fcf6eb 92%,#f7eddf);box-shadow:1px 1px 4px #32234425}
+.c-leaf img{position:absolute;left:8.7%;top:4.4%;width:83.7%;height:91.7%;object-fit:cover}
+.c-leaf:after{content:"";position:absolute;bottom:0;right:0;width:8%;aspect-ratio:1;background:linear-gradient(135deg,transparent 46%,#cdbdd0 50%,#efdeea 70%,#ad92af 71%);filter:drop-shadow(-2px -2px 2px #58395424)}
+.c-book figcaption{display:flex;align-items:center;justify-content:space-between;gap:3px;margin:2% auto 0;width:78%;font-size:clamp(13px,3.4vw,16px);color:#674774}
+.c-book figcaption button{gap:5px;font-weight:600;min-width:64px}
+.c-book figcaption button:disabled{opacity:.42;cursor:default}
+.c-book figcaption button:first-child:before,.c-book figcaption button:last-child:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.c-book figcaption button:first-child:before{transform:rotate(135deg)}
+.c-book figcaption>span{display:flex;align-items:baseline;gap:.65em}
+.c-book figcaption span span{font:italic 1em Georgia;color:#775e6d;white-space:nowrap}
+.c-writing{height:0;margin-bottom:3%}
+.c-writing img{width:9%}
+.c-filming{aspect-ratio:1080/2353;margin:-39% auto -11%;z-index:-1}
+.c-camera{mask-image:linear-gradient(transparent 15%,black 28%,black 87%,transparent 99%)}
+.c-filming img:not(:first-child),.c-voices img:not(:first-child){position:absolute}
+.c-filming .c-clock{width:10%;right:3%;top:19%}
+.c-filming .c-family{width:19%;bottom:9.7%;left:15.8%}
+.c-reply,.c-suitcase,.c-gift{justify-content:flex-end;padding:1% 5% 2%}
+.c-reply img{width:23%;aspect-ratio:275/171}
+.c-voices{aspect-ratio:1080/1351;margin:12% 0 9%}
+.c-voices .c-people{width:17%;top:-7%;left:1%}
+.c-voices .c-mobile{width:11%;bottom:-4%;left:2%}
+.c-gift img{width:40%;aspect-ratio:426/221}
+.c-alone{margin:-3% auto 5%;width:80%;background:url(island.webp) center / 100% 100% no-repeat;padding:7% 5% 9%}
+.c-suitcase img{width:23%;aspect-ratio:223/129}
+.c-notes{width:84%;margin:5% auto 0;color:#714e82;font:600 16px/1.5 var(--sans);border-block:1px solid #d9cbd4}
+.c-notes summary{cursor:pointer;padding:15px 0}
+.c-notes .album{margin:0 auto 12px}
+.c-notes .strip img{height:min(100vw,480px,60vh)}
+.c-map button:is(:focus-visible,:hover){color:#794186}
+#zoom:has(img[src*="cony/"]),#zoom:has(img[src*="cony/"]) button{background:var(--paper)}
+#zoom img[src*="cony/"]{padding:0 4% 5%}
+@media(max-width:540px){
+ .cony-paper p{width:86%}
+ .c-opener{width:68%;padding:5% 0}
+ .c-book figcaption{width:80%}
+ .c-book figcaption button{min-width:54px}
+ .cony-paper p[data-line="64"] strong{white-space:nowrap}
+ .c-quote .c-phone{width:19%;right:-22%}
+ .large .c-quote blockquote{font-size:.96em;letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .c-photos button{transition:none}
+}
