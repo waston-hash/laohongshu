@@ -59,8 +59,7 @@ function conyStory(person){
  spread.append(art('pen'),art('hello'),conyPages(art));
  group('c-writing',art('pencil'));
  line(65,'写作不能只有输出，还得不断从生活中获得新的感受。');
- const photo=group('c-filming',art('camera','丈夫举起手机，为坐在书桌旁的 Cony 姐姐拍摄'),art('clock'),art('family'));
- addShutter(photo,person.body[67]);
+ group('c-filming',art('camera','丈夫举起手机，为坐在书桌旁的 Cony 姐姐拍摄'),art('clock'),art('family'));
  line(67,'他们是配角，我是主角。');
  group('c-reply',art('chat'));
  line(68,'与评论区和谐共处');
@@ -149,23 +148,6 @@ function conyPages(art){
  };
  go(0);
  return fig;
-}
-
-function addShutter(scene,paragraph){
- const trigger=button('点手机拍张照',()=>{
-  const open=print.hidden;
-  print.hidden=!open;
-  trigger.setAttribute('aria-expanded',String(open));
-  trigger.textContent=open?'收起照片':'点手机拍张照';
- },false);
- trigger.className='c-shutter';
- trigger.setAttribute('aria-expanded','false');
- const print=el('figure','c-print');
- print.hidden=true;
- const portrait=scene.querySelector('.c-camera').cloneNode();
- portrait.alt='镜头里的 Cony 姐姐';
- print.append(portrait,el('figcaption','',paragraph.match(/“[^”]+”/g).pop()));
- scene.append(trigger,print);
 }
 
 function addVoices(scene,body){
