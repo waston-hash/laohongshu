@@ -20,16 +20,15 @@ function art(p){
  if(p.collage){
   f.classList.add('mosaic');
   for(const person of pages.slice(0,4))f.append(art(person));
-  f.append(el('small','',p.credit||'AI 情境插画'));
   return f;
  }
- img.alt=p.name+' · 情境插画';img.src=p.image;
+ img.alt=p.name;img.src=p.image;
  if(p.panel){
    f.classList.add('panel');
    f.style.setProperty('--offset',[-.45,-101.5,-202.45][p.panel-1]+'%');
  }
  if(p.pos)f.style.setProperty('--pos',p.pos);
- f.append(img,el('small','',p.credit||'AI 情境插画'));return f;
+ f.append(img);return f;
 }
 function label(p,i){
  return '第'+'一二三四五六七'[i]+'章　'+(i<4?p.name+' · ':'')+p.role;
@@ -285,7 +284,7 @@ function chooseCover(){
 chooseCover();
 compactCover.addEventListener?.('change',chooseCover);
 $('h1').textContent=B.title;$('.eyebrow').textContent=B.subtitle;
-$('.heading p').textContent='';$('.begin small').textContent=B.note;
+$('.heading p').textContent='';
 function exitReader(){if(parent===window){location.href='./index.html';return}parent.postMessage('laohongshu:close-report','*')}
 $('#exitReader').onclick=exitReader;
 $('#home').onclick=()=>mode==='cover'?exitReader():home();$('#back').onclick=back;

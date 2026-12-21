@@ -20,7 +20,7 @@
    if(!player.error&&modal.open)status.textContent='请点播放键';
   });
  };
- player.onplaying=()=>{status.textContent='初剪版'};
+ player.onplaying=()=>{status.textContent=''};
  player.onended=()=>{status.textContent='已播完'};
  player.onerror=()=>{error.hidden=false;status.textContent='暂时无法播放'};
  modal.addEventListener('close',()=>player.pause());

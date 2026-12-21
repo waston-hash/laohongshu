@@ -13,7 +13,7 @@ if(!['#tuojie','#cony'].includes(location.hash)){
 </script>
 <meta name="theme-color" content="#f6eedc">
 <title>镜头内外的晚年｜走近银发网红</title>
-<meta name="description" content="从江汉路的街头直播，到母女影像、退休写作和力量举，走近银发网红的镜头内外。互动报道初稿。">
+<meta name="description" content="从江汉路的街头直播，到母女影像、退休写作和力量举，走近银发网红的镜头内外。互动报道。">
 <style>*{box-sizing:border-box}
 :root{--paper:#fff9eb;--ink:#143c3c;--red:#a83a21;--gold:#b4773c;--top:max(10px,env(safe-area-inset-top));--foot:max(14px,env(safe-area-inset-bottom));--serif:'Songti SC','STSong','Noto Serif SC','SimSun',serif;--kai:'STKaiti','KaiTi','Kaiti SC',var(--serif)}
 body{margin:0;background:#f4ebda;color:var(--ink);font-family:var(--serif);-webkit-tap-highlight-color:transparent}
@@ -46,7 +46,6 @@ h1{font-size:clamp(32px,12vw,76px);font-family:var(--kai);line-height:1.24;lette
 .primary{color:#fff8de;background:var(--red);border:1px solid #983b26;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 4px #efc890a1,0 5px 12px #4c261924;padding:0 24px;min-height:48px;letter-spacing:2px;font-size:17px;font-weight:bold;border-radius:5px;transition:transform .2s}
 .primary:hover{transform:translateY(-2px)}
 #start{min-height:55px;font-size:20px;letter-spacing:4px;padding:0 33px}
-.begin small{display:block;color:#fff8e6;text-shadow:0 1px 5px #000;font:13px/1.55 system-ui;margin-top:14px;letter-spacing:1px}
 @keyframes arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(min-aspect-ratio:4/5){
  #cover{background:radial-gradient(ellipse at 38% 46%,#fff6df,#efdab7)}
@@ -55,7 +54,6 @@ h1{font-size:clamp(32px,12vw,76px);font-family:var(--kai);line-height:1.24;lette
  .heading,.begin{width:51%}
  .heading{top:31%}
  .begin{bottom:auto;top:65%}
- .begin small{color:#694b34;text-shadow:none}
  h1{font-size:min(6.5vw,10vh)}
  .eyebrow,.heading p{font-size:clamp(15px,1.6vw,23px)}
 }
@@ -143,9 +141,9 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
 @media(max-width:365px){body.reading .bar b{display:none}}
 </style>
 <link rel="stylesheet" href="reading.css">
-<link rel="stylesheet" href="jianghan/walk.css?v=tuo6">
-<link rel="stylesheet" href="film.css?v=1">
-<link rel="stylesheet" href="cony/album.css?v=1">
+<link rel="stylesheet" href="jianghan/walk.css?v=read7">
+<link rel="stylesheet" href="film.css?v=read7">
+<link rel="stylesheet" href="cony/album.css?v=read7">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -164,7 +162,7 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
       <span class="film-label">观看短片</span><time datetime="PT6M31.5S">06:32</time>
     </button>
   </div>
-  <div class="begin"><button class="primary" id="start"><svg><use href="#icon-book"/></svg>翻开故事</button><small></small></div>
+  <div class="begin"><button class="primary" id="start"><svg><use href="#icon-book"/></svg>翻开故事</button></div>
 </main>
 <main id="library" hidden>
   <div id="shelf"><div class="binding"><div id="leaves"></div></div><nav id="tags" aria-label="选择章节"></nav></div>
@@ -180,9 +178,9 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
    <b id="film-title">镜头内外的晚年</b>
    <button id="film-close" aria-label="关闭视频，返回封面" autofocus>关闭 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
-  <video id="cover-video" controls playsinline webkit-playsinline preload="none" data-src="cover-film.mp4" aria-label="镜头内外的晚年，纪录短片初剪版"></video>
+  <video id="cover-video" controls playsinline webkit-playsinline preload="none" data-src="cover-film.mp4" aria-label="镜头内外的晚年，纪录短片"></video>
   <div class="film-foot">
-   <span id="film-status" role="status">初剪版</span>
+   <span id="film-status" role="status"></span>
    <button id="film-read">翻开故事<svg aria-hidden="true"><use href="#icon-right"/></svg></button>
   </div>
   <p id="film-error" hidden>视频加载失败，<a href="cover-film.mp4">直接打开视频</a> 或稍后再试。</p>
@@ -192,11 +190,11 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
   <nav></nav>
 </dialog>
 <dialog id="zoom" aria-label="查看原图"><button class="dismiss" aria-label="关闭原图">关闭 ×</button><img alt=""></dialog>
-<script src="manuscript.js?v=tuo6"></script>
-<script src="jianghan/walk.js?v=tuo6"></script>
-<script src="cony/album.js?v=1"></script>
-<script src="reader.js?v=cony1"></script>
-<script src="film.js?v=quick1"></script>
+<script src="manuscript.js?v=read7"></script>
+<script src="jianghan/walk.js?v=read7"></script>
+<script src="cony/album.js?v=read7"></script>
+<script src="reader.js?v=read7"></script>
+<script src="film.js?v=read7"></script>
 <script>if(parent!==window && window.BOOK && typeof openPage==='function')parent.postMessage('laohongshu:reader-ready','*')</script>
 </body>
 </html>

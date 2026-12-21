@@ -2,7 +2,6 @@ window.BOOK = {
   "title": "镜头内外的晚年",
   "subtitle": "走近银发网红",
   "series": "走近银发网红",
-  "note": "报道初稿　·　封面与章首为 AI 情境插画",
   "cover": "ill-cover.webp",
   "pages": [
     {

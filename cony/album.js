@@ -59,11 +59,13 @@ function conyStory(person){
  spread.append(art('pen'),art('hello'),conyPages(art));
  group('c-writing',art('pencil'));
  line(65,'写作不能只有输出，还得不断从生活中获得新的感受。');
- group('c-filming',art('camera','丈夫举起手机，为坐在书桌旁的 Cony 姐姐拍摄'),art('clock'),art('family'));
+ const photo=group('c-filming',art('camera','丈夫举起手机，为坐在书桌旁的 Cony 姐姐拍摄'),art('clock'),art('family'));
+ addShutter(photo,person.body[67]);
  line(67,'他们是配角，我是主角。');
  group('c-reply',art('chat'));
  line(68,'与评论区和谐共处');
- group('c-voices cony-reveal',art('talk','Cony 姐姐站在对话气泡中，手持纸笔'),art('people'),art('mobile'));
+ const voices=group('c-voices cony-reveal',art('talk','Cony 姐姐站在对话气泡中，手持纸笔'),art('people'),art('mobile'));
+ addVoices(voices,person.body);
  line(69,'“我不想被捆绑，我就是想做一个自由人。”');
  line(70,'“主要是对得起自己良心。”');
  group('c-gift',art('bow'));
@@ -76,13 +78,7 @@ function conyStory(person){
   if(notes.open&&!notes.querySelector('figure'))notes.append(inserts[65]());
  };
  paper.append(notes);
- const nav=el('nav','walk-map c-map');
- nav.setAttribute('aria-label','第四章阅读位置');
- nav.append(el('span','','第四章'));
- for(const [title,target] of [['真实 真诚',mast],['退休之前',photos],['生活图册',spread],['家人掌镜',paper.querySelector('.c-filming')],['网上的声音',paper.querySelector('[data-line="68"]')],['新的桥梁',paper.querySelector('.c-alone')]]){
-  nav.append(button(title,()=>target.scrollIntoView({behavior:reduce.matches?'instant':'smooth'}),false));
- }
- shell.append(nav,paper);
+ shell.append(paper);
  return shell;
 }
 
@@ -91,27 +87,26 @@ function conyPages(art){
  const fig=el('figure','c-book');
  fig.setAttribute('aria-label','Cony 姐姐的生活图册');
  let current=0,start=null,swiped=false;
- const surface=button('',()=>{if(!swiped)go((current+1)%pages.length)},false);
+ const surface=button('',()=>{if(!swiped)go(current+1)},false);
  surface.className='c-sheet';
+ surface.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight');
  const frames=pages.map(([name,alt])=>{
   const page=el('span','c-leaf');
   page.append(art(name,alt));
   surface.append(page);
   return page;
  });
- const controls=el('figcaption');
- const prev=button('上一页',()=>go(current-1),false);
- const next=button('下一页',()=>go(current+1),false);
+ const hint=el('figcaption','','点击画面翻页');
  const status=el('span');
  status.setAttribute('aria-live','polite');
- status.setAttribute('aria-atomic','true');
- controls.append(prev,status,next);
- fig.append(art('book'),surface,controls);
+ hint.append(status);
+ fig.append(art('book'),surface,hint);
  function go(index){
-  if(index<0||index>=pages.length)return;
+  const forward=index>current;
+  index=(index+pages.length)%pages.length;
   const old=current;
   current=index;
-  const turning=frames[index>old?old:index];
+  const turning=frames[forward?old:index];
   frames.forEach((f,i)=>{
    f.getAnimations?.().forEach(a=>a.cancel());
    f.style.visibility=i===index?'visible':'hidden';
@@ -126,13 +121,12 @@ function conyPages(art){
      {transform:'rotateY(-94deg)',filter:'brightness(.67)'}
     ];
     const timing={duration:450,easing:'ease-in-out'};
-    turning.animate(flip.map(f=>({...f,zIndex:2,visibility:'visible'})),{...timing,direction:index>old?'normal':'reverse'});
-    if(index<old)frames[old].animate([{visibility:'visible'},{visibility:'visible'}],timing);
+    turning.animate(flip.map(f=>({...f,zIndex:2,visibility:'visible'})),{...timing,direction:forward?'normal':'reverse'});
+    if(!forward)frames[old].animate([{visibility:'visible'},{visibility:'visible'}],timing);
    }
   }
   surface.setAttribute('aria-label',pages[index][1]+'，'+(index===pages.length-1?'返回第一页':'翻到下一页'));
-  prev.disabled=index===0;next.disabled=index===pages.length-1;
-  status.replaceChildren(el('b','',pages[index][1]),el('span','',number(index+1)+' / '+number(pages.length)));
+  status.textContent=number(index+1)+' / '+number(pages.length);
  }
  surface.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null;swiped=false};
  surface.ontouchcancel=()=>{start=null};
@@ -155,4 +149,42 @@ function conyPages(art){
  };
  go(0);
  return fig;
+}
+
+function addShutter(scene,paragraph){
+ const trigger=button('点手机拍张照',()=>{
+  const open=print.hidden;
+  print.hidden=!open;
+  trigger.setAttribute('aria-expanded',String(open));
+  trigger.textContent=open?'收起照片':'点手机拍张照';
+ },false);
+ trigger.className='c-shutter';
+ trigger.setAttribute('aria-expanded','false');
+ const print=el('figure','c-print');
+ print.hidden=true;
+ const portrait=scene.querySelector('.c-camera').cloneNode();
+ portrait.alt='镜头里的 Cony 姐姐';
+ print.append(portrait,el('figcaption','',paragraph.match(/“[^”]+”/g).pop()));
+ scene.append(trigger,print);
+}
+
+function addVoices(scene,body){
+ const line=el('blockquote','c-answer');
+ line.setAttribute('aria-live','polite');
+ line.hidden=true;
+ scene.append(el('small','c-question','点气泡读她的话'),line);
+ const topics=[['写作',61],['自由',69],['广告',70],['朋友',71]];
+ const bubbles=topics.map(([title,id])=>{
+  const quotes=body[id].match(/“[^”]+”/g);
+  const bubble=button(title,()=>{
+   const open=bubble.getAttribute('aria-pressed')!=='true';
+   bubbles.forEach(btn=>btn.setAttribute('aria-pressed',String(open&&bubble===btn)));
+   line.hidden=!open;
+   line.textContent=open?quotes[quotes.length-1]:'';
+  },false);
+  bubble.className='c-bubble';
+  bubble.setAttribute('aria-pressed','false');
+  scene.append(bubble);
+  return bubble;
+ });
 }
