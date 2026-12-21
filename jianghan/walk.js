@@ -12,10 +12,10 @@ function streetStory(p){
  const stops={arrive:'遇见坨姐',broadcast:'街头开播',breakfast:'户部巷过早',outfit:'开播准备',team:'一个人的团队',english:'学说英语',wish:'家乡心愿'};
  const photos={hi:'第一次面对镜头',dress:'夏天的半袖旗袍',sew:'自己动手改衣服',rig:'整理直播设备'};
  const words=[['Hot dry noodles','热干面'],['Lotus root soup','藕汤'],['Yellow Crane Tower','黄鹤楼'],['East Lake','东湖']];
- const sizes={"bolt":[335,1419],"book":[159,123],"branch":[310,209],"cloud":[374,106],"down":[185,96],"dress":[248,267],"edit":[187,144],"editing":[578,943],"flower":[116,104],"food":[1080,2437],"gym":[114,109],"hello":[584,318],"hi":[232,272],"line":[279,15],"live":[1078,3250],"low":[609,1230],"mast":[935,254],"path":[976,623],"phone":[273,371],"quill":[164,104],"rig":[248,267],"road":[1080,634],"sew":[247,272],"street":[1080,1613],"study":[1080,2058],"thread":[144,118],"tour":[1080,2572],"tower":[161,129],"town":[191,130],"walker":[102,244],"wave":[121,286]};
+ const sizes={"bolt":[335,1419],"book":[159,123],"branch":[310,209],"cloud":[374,106],"down":[185,96],"dress":[248,267],"edit":[187,144],"editing":[578,943],"flower":[116,104],"food":[1080,2437],"gym":[114,109],"hello":[584,318],"hi":[232,272],"line":[279,15],"live":[1078,3250],"low":[609,1230],"mast":[935,254],"path":[976,623],"phone":[273,371],"quill":[164,104],"rig":[248,267],"sew":[247,272],"street":[1080,1613],"study":[1080,1703],"thread":[144,118],"tour":[1080,2656],"tower":[161,129],"town":[191,130],"walker":[102,244],"wave":[121,286]};
  const compact=matchMedia('(max-width:600px)').matches;
  const source=name=>compact&&['street','food','tour','study','live'].includes(name)?'fast/':'jianghan/v5/';
- const art=(name,alt='',eager=false)=>`<img width="${sizes[name][0]}" height="${sizes[name][1]}" class="art-${name}" src="${source(name)}${name}.webp" alt="${alt}" ${eager?'':'loading="lazy" fetchpriority="low"'} decoding="async">`;
+ const art=(name,alt='',eager=false)=>`<img width="${sizes[name][0]}" height="${sizes[name][1]}" class="art-${name}" src="${source(name)}${name}.webp${name==="study"||name==="tour"?"?v=tuo51":""}" alt="${alt}" ${eager?'':'loading="lazy" fetchpriority="low"'} decoding="async">`;
  const photo=name=>`<button class="snapshot snap-${name}" aria-label="放大插画 · ${photos[name]}">${art(name,photos[name])}</button>`;
  const movie=(id,title)=>`<button class="play-walk" data-film="${id}"><span aria-hidden="true">▶</span>${title}</button>`;
  shell.innerHTML=`
@@ -76,10 +76,9 @@ function streetStory(p){
       ${words.map(([en,cn])=>`<button aria-label="${en}，${cn}" aria-pressed="false"><span>${cn}</span></button>`).join('')}
      </div>
      <small>点便签看中文</small>
+     <div class="notepaper"><p data-copy="13.1"></p></div>
     </div>
-    <div class="notepaper"><p data-copy="13.1"></p></div>
-    <div class="crossing">${art('road')+art('walker')}</div>
-    <div class="tour">${art('tour','坨姐在江汉路向外国游客介绍武汉')+art('tower')}</div>
+    <div class="tour">${art('tour','坨姐在江汉路向两位外国游客介绍武汉')+art('walker')+art('tower')}</div>
     <p data-copy="13.2"></p>
     ${art('town')}
     ${movie(2,'看坨姐在江汉关大楼下直播')}
