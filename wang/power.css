@@ -1,0 +1,93 @@
+/* Power — a flowing manuscript with individually positioned PSD scenes. */
+.w-paper{
+ --denim:#355981;--brick:#a54231;position:relative;isolation:isolate;overflow:hidden;
+ color:#231f1d;background:var(--paper);font:600 clamp(17px,4.2vw,24px)/1.72 var(--serif)
+}
+.large .w-paper{font-size:clamp(21px,5.2vw,29px)}
+.w-paper img,.w-bakery img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
+.w-paper p{position:relative;z-index:1;width:84%;margin:auto;text-align:justify;line-break:strict;overflow-wrap:anywhere}
+.w-paper strong{color:var(--denim)}
+.w-paper p+p{margin-top:1.08em}
+.w-paper h2{margin-bottom:2%}
+.w-edge{display:flex;align-items:center;min-height:1.45em;position:relative;z-index:1;margin:.12em 0}
+.w-end{justify-content:flex-end}
+.w-edge img{width:9.3%}
+.w-edge .w-tripod{width:17%}
+.w-edge .w-talk,.w-edge .w-house{width:11%}
+.w-edge .w-muscle,.w-edge .w-chat{width:7.5%}
+.w-kitchen{position:relative;width:100%;margin:4% 0 7%}
+.w-kitchen .w-loaf{position:absolute;right:1%;top:-28%;width:11%}
+.w-bakery{
+ position:relative;display:flex;gap:0;justify-content:space-between;
+ margin:0 auto;width:90%;aspect-ratio:9/2.8;color:white;text-align:left;
+ font:600 clamp(16px,4.1vw,24px)/1.4 var(--sans);border-radius:6px;
+ background:linear-gradient(transparent 14%,#527396 14%,#476787 83%,transparent 83%) right center/85% 100% no-repeat
+}
+.text>.w-bakery{width:100%;margin:1.6em auto}
+.w-bakery img{width:29%}
+.w-bakery span{flex:1;padding-left:3%}
+.w-bakery small{display:block;font-size:.72em;letter-spacing:.06em;margin-top:.2em;color:#fff6de}
+.w-bakery i{
+ display:grid;place-items:center;margin-right:5%;width:12%;aspect-ratio:1;
+ border-radius:50%;border:1.5px solid;background:#fff2
+}
+.w-bakery i:before{content:'';margin-left:10%;border-block:.4em solid transparent;border-left:.64em solid}
+.w-movie .dialogTop{color:#345578;font-size:clamp(16px,4.5vw,20px)}
+.w-movie .clip{margin:0 auto}
+.w-movie .clip video{aspect-ratio:544/960;max-height:calc(90vh - 135px);max-height:calc(90dvh - 135px)}
+.w-movie a{display:block;text-align:center;color:#345578;padding:12px;font:16px var(--sans)}
+.w-clips{display:flex;justify-content:center;gap:1.5em;margin-bottom:8px;font:600 16px var(--sans);color:#735c4c}
+.w-clips button[aria-pressed=true]{color:#345578;box-shadow:inset 0 -2px}
+.w-card,.w-speech{position:relative;display:grid;place-items:center}
+.w-card{margin:5% auto;width:76%}
+.w-card>img:first-child,.w-speech img{position:absolute;inset:0;height:100%}
+.w-card p{font-family:var(--kai);text-align:center;width:100%;line-height:1.5;white-space:pre-line}
+.w-frame-rank{aspect-ratio:609/306;width:72%;margin-bottom:1%}
+.w-frame-rank p{font-size:min(4.18vw,24px);padding:10% 4% 13% 2%}
+.w-card .w-record{position:absolute;width:24%;right:-10%;bottom:-1%}
+.w-frame-strength{aspect-ratio:778/233;margin-top:0}
+.w-frame-strength p{font-size:1.25em;padding:4% 7%}
+.w-frame-finish{width:63%;aspect-ratio:617/320;margin:5% auto 12%}
+.w-frame-finish p{font-size:min(1.08em,5.1vw);padding:9% 2% 11%}
+.w-card .w-shoe{position:absolute;bottom:-6%;right:-6%;width:40%}
+.w-flip{position:relative;margin:4% auto 7%}
+.w-flip .w-log,.w-flip .w-play{width:8%;position:absolute;left:1%;top:1%}
+.w-flip .w-play{width:6%;top:76%}
+.w-stage,.w-flow{position:relative;width:100%;display:block}
+.w-stage img,.w-flow>img{position:absolute}
+.w-stage:focus-visible{outline-offset:-4px}
+.w-flip figcaption{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.8em;margin:2% 0 0;
+ font:600 clamp(13px,3.5vw,17px)/1.5 var(--sans);color:var(--denim)}
+.w-flip figcaption b{font-weight:700}
+.w-flip figcaption span{display:flex;gap:.38em}
+.w-flip figcaption i{width:.42em;height:.42em;border-radius:50%;background:#c2cdd2}
+.w-flip figcaption i.active{background:var(--brick);transform:scale(1.22)}
+.w-flow{aspect-ratio:1080/1840}
+.w-flow .w-river{z-index:-1;mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+.w-watch{position:absolute;left:69%;top:28%;width:26.5%;height:24%;color:var(--denim)}
+.w-watch span{position:absolute;top:100%;padding:.35em .8em;border-radius:1em;background:var(--paper);box-shadow:0 2px 7px #34495e24;white-space:nowrap;font:600 clamp(12px,3.35vw,16px)/1.3 var(--sans)}
+.w-convo{display:flex;align-items:center;justify-content:center;gap:2%;margin:5% 0}
+.w-convo .w-fan{width:34%}
+.w-convo .w-fans{width:24%;order:-1}
+.w-speech{width:52%;aspect-ratio:2.25}
+.w-speech span{position:relative;white-space:pre-line;text-align:center;font:600 clamp(13px,3.72vw,22px)/1.45 var(--kai);padding:10% 1%}
+.large .w-frame-rank,.large .w-frame-finish{width:84%}
+.large .w-frame-finish p{font-size:min(1.08em,6.7vw)}
+.large .w-frame-rank p{font-size:min(5.1vw,29px);padding:12% 3% 15%}
+.large .w-speech{width:62%}
+.large .w-speech span{font-size:clamp(16px,4.4vw,26px)}
+@media(prefers-reduced-motion:no-preference){
+ .w-paper h2{animation:wangSettle .78s ease-out both}
+ .w-stage img:not(:first-child):not([hidden]){animation:wangSettle .42s ease-out both}
+ .w-card.seen p,.w-convo.seen .w-speech{animation:wangSettle .55s .12s both}
+ .w-flow img:is(.w-one,.w-three).seen{animation:wangTrace .68s ease-in-out both}
+ .w-flow img.w-two.seen{animation:wangBack .68s ease-in-out both}
+ .w-flow .w-post.seen,.w-flow .w-view.seen,.w-flow .w-train.seen{animation:arrive .72s .2s ease-out both}
+ .w-kitchen.seen .w-loaf,.w-edge.seen img{animation:wangTip .8s ease-out both}
+ .w-kitchen.seen .w-bakery i,.w-post.seen~.w-watch span{animation:wangPulse 1.9s ease-in-out 2}
+ @keyframes wangSettle{from{opacity:0;transform:translateY(-5%) scale(.97)}70%{transform:translateY(1%) scale(1.006)}}
+ @keyframes wangTip{from{opacity:0;transform:rotate(-12deg) translateY(10%)}60%{transform:rotate(4deg)}}
+ @keyframes wangPulse{50%{box-shadow:0 0 0 5px #ffeaca66;transform:scale(1.04)}}
+ @keyframes wangTrace{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes wangBack{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+}

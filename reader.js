@@ -86,7 +86,7 @@ function openPage(i,animate=true){
  copy.append(el('div','kicker',label(p,i)),el('h2','',p.title),el('p','',p.intro));
 
  copy.append(button('阅读本章',()=>read(i)));
- leaf.append(i===0?streetCover():i===2?art({name:p.name,image:'hong/cover.webp'}):i===3?art({name:p.name,image:'cony/reading.webp'}):art(p),copy);
+ leaf.append(i===0?streetCover():i===1?art({name:p.name,image:'wang/cover.webp'}):i===2?art({name:p.name,image:'hong/cover.webp'}):i===3?art({name:p.name,image:'cony/reading.webp'}):art(p),copy);
  if(flip){
   old.getAnimations().forEach(a=>a.cancel());old.style.cssText='';
   leaves.replaceChildren(old,leaf);old.inert=true;
@@ -213,20 +213,21 @@ function album(person,files,heading){
 const inserts={
  4:()=>clip(5,'武汉坨姐','江汉路夜游'),
  13:()=>clip(2,'武汉坨姐','江汉关大楼下'),
+ 19:()=>wangBakery(),
  25:()=>clip(4,'力量举王阿姨','变式训练'),
  28:()=>clip(8,'力量举王阿姨','转身摸脚'),
  43:()=>album('60后红姐',['1-0','1-1','1-2','6-0','6-1','6-2']),
  65:()=>album('Cony姐姐',['3-0','3-1','3-2','3-3','7-0'],'翻看 Cony 姐姐的笔记照片'),
  92:frequency,116:social
 };
-const quotes=[2,10,43,59,64,71,77,102,122], bridges=[36];
+const quotes=[2,10,43,59,64,71,77,102,122];
 const edition=button('文字版',()=>{
  illustrated[page]=!illustrated[page];
  read(page);
 },false);
 edition.id='edition';edition.hidden=true;
 $('#outline').before(edition);
-const scrollStories=[window.streetStory,null,window.hongStory,window.conyStory];
+const scrollStories=[window.streetStory,window.wangStory,window.hongStory,window.conyStory];
 const illustrated=scrollStories.map(Boolean);
 function read(i){
  const p=pages[i];page=i;chime();show('story');
@@ -245,7 +246,6 @@ function read(i){
   const n=Number(id),para=el('p','passage',i===0?body.split('\n\n').map(t=>t.replaceAll('\n','')).join('\n\n'):body);
   para.dataset.line=id;
   if(quotes.includes(n))para.classList.add('quote');
-  if(bridges.includes(n))para.classList.add('bridge');
   if([105,106].includes(n))para.classList.add('comment');
   if([7,24,31,44,49,65,69,80,83,95,104,119].includes(n))para.classList.add('pause');
   if(n===86){
@@ -266,7 +266,7 @@ function read(i){
   observer=new IntersectionObserver(entries=>entries.forEach(e=>{
    if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}
   }));
-  article.querySelectorAll('.text figure,.text aside,.text .quote,.text .bridge,.cony-reveal,.hong-reveal').forEach(e=>observer.observe(e));
+  article.querySelectorAll('.text figure,.text aside,.text .quote,.cony-reveal,.hong-reveal,.wang-reveal').forEach(e=>observer.observe(e));
  }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause())});
@@ -309,6 +309,7 @@ $('#shelf').addEventListener('touchend',e=>{
  touch=null;
 },{passive:true});
 if(location.hash==='#tuojie')read(0);
+else if(location.hash==='#wang')read(1);
 else if(location.hash==='#hong')read(2);
 else if(location.hash==='#cony')read(3);
 else show('cover');
