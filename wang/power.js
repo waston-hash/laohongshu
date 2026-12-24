@@ -72,7 +72,7 @@ function wangDialog(trigger,baking){
 function wangBakery(){
  const watch=el('button','w-bakery');
  const label=el('span');
- label.append(el('b','','看王阿姨做面包'),el('small','','播放视频　03:26'));
+ label.append(el('b','','点击观看王阿姨做面包'));
  watch.append(wangArt('bread'),label,el('i'));
  wangDialog(watch,true);
  return watch;
@@ -90,7 +90,10 @@ function wangFlip(training){
  const info=el('figcaption'),now=el('b'),dots=el('span');
  now.setAttribute('aria-live','polite');dots.setAttribute('aria-hidden','true');
  frames.forEach(()=>dots.append(el('i')));
- info.append(now,dots,el('span','','点击画面切换'));
+ if(training)stage.classList.add('w-lift');
+ const animate=()=>training&&!reduce.matches&&typeof wangRep==='function';
+ const hint=el('span');
+ info.append(now,dots,hint);
  let current=0;
  function select(index){
   current=(index+frames.length)%frames.length;
@@ -99,13 +102,27 @@ function wangFlip(training){
    dots.children[i].classList.toggle('active',i===current);
   });
   now.textContent=frames[current][1];
-  stage.setAttribute('aria-label',group+'，'+now.textContent+'，第'+(current+1)+'幅，共3幅。点击切换下一幅');
+  hint.textContent=animate()?'点击做一次再切换':'点击画面切换';
+  stage.setAttribute('aria-label',group+'，'+now.textContent+'，第'+(current+1)+'幅，共3幅。'+hint.textContent);
  }
- stage.onclick=()=>select(current+1);
+ async function advance(direction){
+  if(stage.hasAttribute('aria-busy'))return;
+  if(animate()){
+   stage.setAttribute('aria-busy','true');
+   hint.textContent='动作演示中…';
+   pages[(current+direction+frames.length)%frames.length].loading='eager';
+   const key=frames[current][0],[x,top]=wangLayers[key];
+   try{await wangRep(stage,pages[current],key,x,top-y,h)}
+   catch(error){console.warn('训练动画加载失败',error)}
+   finally{stage.removeAttribute('aria-busy')}
+  }
+  select(current+direction);
+ }
+ stage.onclick=()=>advance(1);
  info.onclick=()=>stage.click();
  stage.onkeydown=e=>{
   if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
-  e.preventDefault();e.stopPropagation();select(current+(e.key==='ArrowRight'?1:-1));
+  e.preventDefault();e.stopPropagation();advance(e.key==='ArrowRight'?1:-1);
  };
  select(0);wrap.append(stage,info);
  return wrap;
@@ -119,8 +136,7 @@ function wangFlow(){
   img.classList.add('wang-reveal');
  });
  const phone=el('button','w-watch');
- phone.setAttribute('aria-label','观看王阿姨的两段训练视频');
- phone.append(el('span','','看训练视频'));
+ phone.append(el('span','','点击观看王阿姨训练日常'));
  scene.append(phone);
  wangDialog(phone,false);
  return scene;
