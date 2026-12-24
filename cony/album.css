@@ -53,8 +53,7 @@ article.cony{background:linear-gradient(90deg,#ede6e4,#fbf4e6 50%,#ede6e4)}
 .c-alone{margin:-3% auto 5%;width:80%;background:url(island.webp) center / 100% 100% no-repeat;padding:7% 5% 9%}
 .c-suitcase img{width:23%;aspect-ratio:223/129}
 .c-notes{width:84%;margin:5% auto 0;color:#714e82;font:600 16px/1.5 var(--sans);border-block:1px solid #d9cbd4}
-.c-notes summary{cursor:pointer;padding:15px 0}
-.c-notes .album{margin:0 auto 12px}
+.c-notes .album{margin:20px auto 12px}
 .c-notes .strip img{height:min(100vw,480px,60vh)}
 #zoom:has(img[src*="cony/"]),#zoom:has(img[src*="cony/"]) button{background:var(--paper)}
 #zoom img[src*="cony/"]{padding:0 4% 5%}

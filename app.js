@@ -1,7 +1,7 @@
 'use strict'
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)],notes=window.NOTES
 if(location.hostname.endsWith('.ship.place'))document.documentElement.style.setProperty('--reserve','66px')
-const mediaPath=name=>window.getMedia?window.getMedia(name):name
+const mediaPath=name=>window.getMedia?window.getMedia(name):/^(fast\/card-|\d-\d)/.test(name)?name+'?v=lens3':name
 const paths={
 home:'<path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2z"/>',
 time:'<circle cx="12" cy="12" r="9.4"/><path d="M12 6v6l4 2"/>',

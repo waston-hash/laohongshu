@@ -71,11 +71,9 @@ function conyStory(person){
  quote(71,7,'c-alone');
  line(72,'网络为她搭起了新的桥梁，却没有取代原本的生活。');
  group('c-suitcase',art('trip'));
- const notes=el('details','c-notes');
- notes.append(el('summary','','翻看 Cony 姐姐的笔记照片'));
- notes.ontoggle=()=>{
-  if(notes.open&&!notes.querySelector('figure'))notes.append(inserts[65]());
- };
+ const notes=el('section','c-notes');
+ notes.setAttribute('aria-label','Cony 姐姐的笔记照片');
+ notes.append(inserts[65]());
  paper.append(notes);
  shell.append(paper);
  return shell;

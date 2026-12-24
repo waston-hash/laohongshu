@@ -185,7 +185,7 @@ function social(){
 }
 function clip(id,person,desc){
  const figure=el('figure','clip'),v=el('video');
- v.controls=true;v.playsInline=true;v.preload='none';v.poster=id+'-0.webp';v.src='v'+id+'.mp4';
+ v.controls=true;v.playsInline=true;v.preload='none';v.poster=id+'-0.webp?v=lens3';v.src='v'+id+'.mp4';
  v.setAttribute('aria-label',person+' · '+desc);
  v.onplay=()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()});
  figure.append(v,el('figcaption','',person+'　/　'+desc));return figure;
@@ -194,7 +194,7 @@ function album(person,files){
  const fig=el('figure','album'), strip=el('div','strip'),caption=el('figcaption'),index=el('span');
  for(const [i,file] of files.entries()){
   const img=el('img'),b=button('',()=>enlarge(img.src,img.alt),false);
-  img.alt=person+'的笔记照片 '+(i+1);img.loading='lazy';img.src=file+'.jpg';
+  img.alt=person+'的笔记照片 '+(i+1);img.loading='lazy';img.src=file+'.jpg?v=lens3';
   b.append(img);strip.append(b);
  }
  const current=()=>Math.round(strip.scrollLeft/(strip.clientWidth||1));

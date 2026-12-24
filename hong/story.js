@@ -19,6 +19,7 @@ function hongStory(person){
  }
  function add(cls,...nodes){
   const group=el('div',cls);
+  if(['h-left','h-right','h-ends'].includes(cls))group.classList.add('hong-reveal');
   group.append(...nodes);
   paper.append(group);
   return group;
@@ -63,6 +64,7 @@ function hongStory(person){
  add('h-right',art('portrait'));
  copy(45,1,'生活没有标准答案，尽情地做自己吧。');
  add('h-conversation',art('daughter','女儿陪母亲坐着说话，银发从画面中流过'),art('mirror'),art('silver','红姐迈步走在银发上'),art('sad'));
+ paper.querySelector('.h-silver').classList.add('hong-reveal');
  copy(46,0,'质疑','自洽');
  add('h-right',art('chat'));
  copy(46,1,'好评还是居多的');
@@ -101,14 +103,28 @@ function hongAlbum(scene,shell){
  const bar=el('div','dialogTop');
  bar.append(el('b','','女儿镜头里的红姐'),close);
  dialog.append(bar);
+ const focus=el('i','h-focus');
+ focus.setAttribute('aria-hidden','true');
  const camera=button('',()=>{
-  if(!dialog.querySelector('.album'))dialog.append(inserts[43]());
-  dialog.showModal();
+  if(scene.classList.contains('capturing')||dialog.open)return;
+  if(!dialog.querySelector('.album')){
+   dialog.append(inserts[43]());
+   dialog.querySelector('img').loading='eager';
+  }
+  const reveal=()=>{
+   scene.classList.remove('capturing');
+   if(!camera.isConnected||!camera.getClientRects().length||document.querySelector('dialog[open]'))return;
+   dialog.showModal();
+   dialog.querySelector('.strip').scrollLeft=0;
+  };
+  if(reduce.matches){reveal();return}
+  scene.classList.add('capturing');
+  setTimeout(reveal,620);
  },false);
  camera.className='h-shutter';
  camera.setAttribute('aria-haspopup','dialog');
- camera.append(el('span','','点手机看照片'));
- scene.append(camera);
+ camera.append(el('span','','点击手机为红姐拍照'));
+ scene.append(focus,camera);
  shell.append(dialog);
  dialog.onclick=e=>{
   if(e.target!==dialog)return;
@@ -124,33 +140,11 @@ function hongAlbum(scene,shell){
 }
 
 function hongWorkflow(art){
- const flow=el('figure','h-workflow');
- const ring=el('div','h-ring');
- ring.append(art('how'));
- const info=el('figcaption');
- info.setAttribute('aria-live','polite');
- const steps=[
-  ['选题','母女俩出门玩，遇到有意思的事，就有了新选题。'],
-  ['拍摄','女儿给母亲拍照，红姐也会转过镜头为女儿留影。'],
-  ['修图','女儿从拍好的照片中挑选、修图。'],
-  ['剪辑','女儿负责剪辑。抖音上的照片常配着背景音乐。'],
-  ['发布','女儿把作品发到社交平台，在小红书上多写些生活感受。']
- ];
- const center=el('div','h-center');
- center.append(el('span','','点击图标'),el('span','','查看分工'));
- ring.append(center);
- const keys=steps.map(([title,desc],i)=>{
-  const key=button('',()=>{
-   const active=key.getAttribute('aria-pressed')!=='true';
-   keys.forEach(k=>k.setAttribute('aria-pressed',String(active&&k===key)));
-   center.replaceChildren(el('span','',active?number(i+1)+' / 05':'点击图标'),el('span','',active?title:'查看分工'));
-   info.textContent=active?desc:'';
-  },false);
-  key.setAttribute('aria-pressed','false');
-  key.append(el('span','',title));
-  ring.append(key);
-  return key;
- });
- flow.append(ring,info);
+ const flow=el('figure','h-ring hong-reveal');
+ flow.setAttribute('aria-label','女儿的创作流程');
+ flow.append(art('how'));
+ for(const step of ['选题','拍摄','修图','剪辑','发布']){
+  flow.append(el('span','',step));
+ }
  return flow;
 }
