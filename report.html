@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-if(!['#tuojie','#cony'].includes(location.hash)){
+if(!['#tuojie','#cony','#hong'].includes(location.hash)){
  const hero=document.createElement('link')
  hero.rel='preload';hero.as='image';hero.fetchPriority='high'
  hero.href=matchMedia('(max-width:600px)').matches?'fast/cover.webp':'ill-cover.webp'
@@ -143,6 +143,7 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
 <link rel="stylesheet" href="reading.css">
 <link rel="stylesheet" href="jianghan/walk.css?v=read7">
 <link rel="stylesheet" href="film.css?v=read7">
+<link rel="stylesheet" href="hong/story.css?v=hong2">
 <link rel="stylesheet" href="cony/album.css?v=read8">
 </head>
 <body>
@@ -190,10 +191,11 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
   <nav></nav>
 </dialog>
 <dialog id="zoom" aria-label="查看原图"><button class="dismiss" aria-label="关闭原图">关闭 ×</button><img alt=""></dialog>
-<script src="manuscript.js?v=read7"></script>
+<script src="manuscript.js?v=hong2"></script>
 <script src="jianghan/walk.js?v=read7"></script>
 <script src="cony/album.js?v=read9"></script>
-<script src="reader.js?v=read7"></script>
+<script src="hong/story.js?v=hong2"></script>
+<script src="reader.js?v=hong2"></script>
 <script src="film.js?v=read7"></script>
 <script>if(parent!==window && window.BOOK && typeof openPage==='function')parent.postMessage('laohongshu:reader-ready','*')</script>
 </body>
