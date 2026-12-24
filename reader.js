@@ -188,9 +188,9 @@ function clip(id,person,desc){
  v.controls=true;v.playsInline=true;v.preload='none';v.poster=id+'-0.webp?v=lens3';v.src='v'+id+'.mp4';
  v.setAttribute('aria-label',person+' · '+desc);
  v.onplay=()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()});
- figure.append(v,el('figcaption','',person+'　/　'+desc));return figure;
+ figure.append(v);return figure;
 }
-function album(person,files){
+function album(person,files,heading){
  const fig=el('figure','album'), strip=el('div','strip'),caption=el('figcaption'),index=el('span');
  for(const [i,file] of files.entries()){
   const img=el('img'),b=button('',()=>enlarge(img.src,img.alt),false);
@@ -206,7 +206,8 @@ function album(person,files){
   index.textContent=number(i+1)+' / '+number(files.length);
  }
  strip.onscroll=update;update();
- caption.append(el('span','',person+' · 笔记选图'),prev,index,next);
+ caption.append(prev,index,next);
+ if(heading)fig.append(el('h3','album-hint',heading));
  fig.append(strip,caption);return fig;
 }
 const inserts={
@@ -215,7 +216,7 @@ const inserts={
  25:()=>clip(4,'力量举王阿姨','变式训练'),
  28:()=>clip(8,'力量举王阿姨','转身摸脚'),
  43:()=>album('60后红姐',['1-0','1-1','1-2','6-0','6-1','6-2']),
- 65:()=>album('Cony姐姐',['3-0','3-1','3-2','3-3','7-0']),
+ 65:()=>album('Cony姐姐',['3-0','3-1','3-2','3-3','7-0'],'翻看 Cony 姐姐的笔记照片'),
  92:frequency,116:social
 };
 const quotes=[2,10,43,59,64,71,77,102,122], bridges=[36];

@@ -30,14 +30,14 @@ body.large{--font:clamp(22px,1.65vw,26px)}
 .clip video{width:100%;max-height:72vh;aspect-ratio:9/16;display:block;background:#151817;object-fit:contain;border-radius:5px}
 figcaption,.source,.cat small,.key{font:14px/1.65 var(--sans);color:#705b45}
 figcaption{margin-top:12px}
-.clip figcaption{text-align:center}
+.album-hint{margin:0 0 15px;color:#714e82;font:700 16px/1.5 var(--sans)}
 .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:4px}
 .strip::-webkit-scrollbar{display:none}
 .strip button{flex:0 0 100%;scroll-snap-align:start;min-width:0;cursor:zoom-in;background:#eee6d6}
 .strip img{display:block;width:100%;height:min(105vw,540px,63vh);object-fit:contain}
 .album figcaption,.dialogTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.album figcaption span:first-child{margin-right:auto}
-.album figcaption button{font-size:22px;min-width:34px}
+.album figcaption{justify-content:center;font-variant-numeric:tabular-nums}
+.album figcaption button{font-size:22px;min-width:44px}
 .ending{border-top:1px solid var(--rule);margin-top:3em;padding-top:2em;gap:20px;justify-content:space-between}
 .ending button{max-width:100%;height:auto;text-align:left}
 .policy,.data{background:#f5efdd;border-block:1px solid #cab58d;padding:clamp(18px,3vw,30px)}
