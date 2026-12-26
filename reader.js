@@ -206,7 +206,7 @@ const inserts={
  28:()=>clip(8,'力量举王阿姨','转身摸脚'),
  43:()=>album('60后红姐',['1-0','1-1','1-2','6-0','6-1','6-2']),
  65:()=>album('Cony姐姐',['3-0','3-1','3-2','3-3','7-0'],'翻看 Cony 姐姐的笔记照片'),
- 93:()=>screenAudience(),116:social
+ 93:()=>screenAudience(),98:()=>screenWordCloud(),116:social
 };
 const quotes=[2,10,43,59,64,71,84,96,100,122];
 const edition=button('文字版',()=>{

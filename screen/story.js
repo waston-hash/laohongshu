@@ -9,8 +9,7 @@ function screenAudience(){
  tabs.setAttribute('role','group');
  tabs.setAttribute('aria-label','图表视图');
  panel.setAttribute('aria-live','polite');
- const source=el('figcaption','','来源　CSM《第七次短视频用户年度调查报告（2024年）》');
- chart.append(title,tabs,panel,source);
+ chart.append(title,tabs,panel);
 
  const reach=58;
  const ages=[['30—49 岁',37.7],['50 岁及以上',32.8]];
@@ -43,7 +42,8 @@ function screenAudience(){
     b.setAttribute('aria-pressed',String(i===index));
     svg.children[i].classList.toggle('picked',i===index);
    });
-   note.textContent=index===2?'其余占比由 100% 减去前两组得出，涵盖所有其他年龄段。':
+   note.hidden=index===2;
+   note.textContent=note.hidden?'':
     '银发类短视频观众中，'+groups[index][0]+'占 '+groups[index][1]+'%。';
   }
   let start=0;
@@ -69,6 +69,26 @@ function screenAudience(){
  tabs.append(button('观看比例',()=>select(0),false),button('观众年龄',()=>select(1),false));
  select(0);
  return chart;
+}
+
+function screenWordCloud(){
+ const fig=el('figure','sc-cloud sc-reveal');
+ const img=el('img');
+ img.src='screen/words.svg';
+ img.alt='词云中较大的词有可爱、生活、老师、女生、喜欢、学习、羡慕、退休等';
+ img.width=1224;img.height=689;img.loading='lazy';
+ const open=button('',()=>{
+  const full=zoom.querySelector('img');
+  full.classList.add('cloud-full');
+  zoom.addEventListener('close',()=>full.classList.remove('cloud-full'),{once:true});
+  enlarge(img.src,img.alt);
+  zoom.scrollLeft=(zoom.scrollWidth-zoom.clientWidth)/2;
+  zoom.scrollTop=(zoom.scrollHeight-zoom.clientHeight)/2;
+ },false);
+ open.setAttribute('aria-label','放大查看词云');
+ open.setAttribute('aria-haspopup','dialog');
+ open.append(img);fig.append(open);
+ return fig;
 }
 
 function screenStory(chapter){
@@ -127,6 +147,7 @@ function screenStory(chapter){
  quote(96,'frame');
  margin(copy(97,'年轻人','年龄相近的朋友'),'send',true);
  copy(98,'偶然遇见');
+ paper.append(screenWordCloud());
  copy(99,'对衰老的担忧');
  const remark=quote(100,'bubble');
  remark.append(art('cups'));margin(remark,'hearts');

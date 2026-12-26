@@ -4,9 +4,7 @@
 .behind-paper{
  --rust:#aa421d;
  position:relative;overflow:hidden;padding:6% 0 2%;background:var(--paper);color:#211c17;
- font:600 clamp(16px,4.2vw,24px)/1.68 var(--kai)
 }
-.large .behind-paper{font-size:clamp(21px,5.25vw,29px)}
 .behind-paper img{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
 .behind-paper h2{width:83%;margin:0 0 4.8% 11%}
 .behind-paper p{position:relative;width:83.4%;margin:auto;text-align:justify;text-align-last:left;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
@@ -21,13 +19,13 @@
 .b-frames img{grid-area:1/1}
 .behind-paper .b-screens{top:-6%;left:1%;width:9.4%}
 .b-frames .b-phone{opacity:0}
-.b-reveal.seen .b-frames.ready img{animation:behindSlide 7s ease-in-out infinite}
-.b-reveal.seen .b-frames.ready .b-phone{animation-delay:-3.5s}
+.b-reveal.seen .b-frames.ready img{animation:behindSlide 4s ease-in-out infinite}
+.b-reveal.seen .b-frames.ready .b-phone{animation-delay:-2s}
 @keyframes behindSlide{0%,43%,100%{opacity:1}50%,93%{opacity:0}}
 @media(prefers-reduced-motion:reduce){
  /* Keep the stills alternating without any fade or movement. */
- .b-frames.ready img{animation:behindSlide 7s step-end infinite!important}
- .b-frames.ready .b-phone{animation-delay:-3.5s!important}
+ .b-frames.ready img{animation:behindSlide 4s step-end infinite!important}
+ .b-frames.ready .b-phone{animation-delay:-2s!important}
 }
 .behind-paper .b-review,.behind-paper .b-portrait,.behind-paper .b-talk{width:58%;margin:auto}
 .behind-paper .b-compare{top:-20%;right:0;width:11%}
