@@ -46,15 +46,6 @@ function springStory(chapter){
  edge(copy(115),'friends');
  paper.append(springCircle(art('circle','三位老朋友隔着屏幕互相点赞、留言')));
  edge(copy(116,'短视频平台','同学、战友','和朋友互相点赞、评论'),'classmates','left');
-
- const research=el('details','sp-research');
- const summary=el('summary','','研究图表 · 结交新朋友的机会');
- research.append(summary);
- research.ontoggle=()=>{
-  if(research.open&&!research.querySelector('figure'))research.append(social());
-  progress();
- };
- paper.append(research);
  edge(copy(117,'新朋友','重新搭话'),'call');
  copy(118);
  const quote=el('blockquote','sp-saying sp-reveal');

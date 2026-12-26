@@ -130,46 +130,6 @@ function enlarge(src,desc){
  const img=zoom.querySelector('img');
  img.src=src;img.alt=desc;zoom.showModal();
 }
-function original(n,label){
- const b=button(label,()=>enlarge('figure-'+n+'.png',label),false);
- b.className='source';return b;
-}
-function switcher(title,labels,draw){
- const fig=el('figure','data'), choices=el('div','choices'),plot=el('div','plot');
- fig.append(el('h3','',title),choices,plot);
- function select(i){
-  [...choices.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
-  plot.replaceChildren();draw(plot,i);
- }
- labels.forEach((t,i)=>choices.append(button(t,()=>select(i),false)));
- select(0);return fig;
-}
-function bar(value,max,label,digits=2){
- const row=el('div','barRow'),track=el('div','track'),fill=el('span');
- fill.style.width=(value*100/max)+'%';
- track.append(fill);row.append(track,el('strong','',value.toFixed(digits)+label));
- return row;
-}
-function social(){
- const groups=[
-  [['每天多次',31.76,31.94],['几乎每天一次',30.90,31.85],['每周三四次或更少',23.24,26.61]],
-  [['120 分钟以上',37.68,38.66],['61–120 分钟',31.43,31.01],['31–60 分钟',29.73,30.71],['30 分钟以内',28.02,29.80]],
-  [['3 年以上',45.78,46.23],['一年到三年',28.51,29.43],['一年以内',22.69,24.13]]
- ];
- const fig=switcher('认为结交新朋友的机会增加的预测比例',['使用频率','使用时长','使用年限'],(plot,i)=>{
-  const key=el('div','key');
-  key.append(el('span','','使用短视频'),el('span','','使用抖音'));
-  plot.append(key);
-  for(const [name,x,y] of groups[i]){
-   const a=bar(x,50,'%'),b=bar(y,50,'%');
-   a.setAttribute('aria-label','使用短视频 '+x+'%');b.setAttribute('aria-label','使用抖音 '+y+'%');
-   b.classList.add('second');plot.append(el('div','cat',name),a,b);
-  }
- });
- fig.append(el('figcaption','','来源　《从线上到线下：老年人短视频使用与线下社会参与》图 3.18。图中为预测比例，不能据此推断因果关系。'),
- original(2,'查看频率表'),original(3,'查看完整原图'));
- return fig;
-}
 function clip(id,person,desc){
  const figure=el('figure','clip'),v=el('video');
  v.controls=true;v.playsInline=true;v.preload='none';v.poster=id+'-0.webp?v=lens3';v.src='v'+id+'.mp4';
