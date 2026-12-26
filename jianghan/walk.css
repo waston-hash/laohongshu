@@ -13,8 +13,8 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
 .walk .text .quote{font-size:calc(var(--font)*1.26)}
 /* Native text expands independently of the placed Photoshop artwork. */
 .scroll-paper{position:relative;overflow:hidden;isolation:isolate;background:var(--paper);color:#211812;text-align:center}
-.scroll-paper,.behind-paper,.sc-paper{font:600 clamp(16px,3.88vw,23px)/1.66 var(--serif)}
-.large :is(.scroll-paper,.behind-paper,.sc-paper){font-size:clamp(21px,5.1vw,28px)}
+.scroll-paper,.behind-paper,.sc-paper,.spring-paper{font:600 clamp(16px,3.88vw,23px)/1.66 var(--serif)}
+.large :is(.scroll-paper,.behind-paper,.sc-paper,.spring-paper){font-size:clamp(21px,5.1vw,28px)}
 .scroll-paper p{width:84%;margin:auto;position:relative;text-align:justify;line-break:strict;text-wrap:pretty;overflow-wrap:anywhere}
 .scroll-paper strong{color:#ae321c;font-weight:inherit}
 .scroll-paper p+p{margin-top:1.15em}

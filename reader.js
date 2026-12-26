@@ -208,14 +208,14 @@ const inserts={
  65:()=>album('Cony姐姐',['3-0','3-1','3-2','3-3','7-0'],'翻看 Cony 姐姐的笔记照片'),
  93:()=>screenAudience(),98:()=>screenWordCloud(),116:social
 };
-const quotes=[2,10,43,59,64,71,84,96,100,122];
+const quotes=[2,10,43,59,64,71,84,96,100,119];
 const edition=button('文字版',()=>{
  illustrated[page]=!illustrated[page];
  read(page);
 },false);
 edition.id='edition';edition.hidden=true;
 $('#outline').before(edition);
-const scrollStories=[window.streetStory,window.wangStory,window.hongStory,window.conyStory,window.behindStory,window.screenStory];
+const scrollStories=[window.streetStory,window.wangStory,window.hongStory,window.conyStory,window.behindStory,window.screenStory,window.springStory];
 const illustrated=scrollStories.map(Boolean);
 function read(i){
  const p=pages[i];page=i;chime();show('story');
@@ -234,7 +234,7 @@ function read(i){
   const n=Number(id),para=el('p','passage',i===0?body.split('\n\n').map(t=>t.replaceAll('\n','')).join('\n\n'):body);
   para.dataset.line=id;
   if(quotes.includes(n))para.classList.add('quote');
-  if([7,24,31,44,49,65,69,79,82,86,95,98,104,119].includes(n))para.classList.add('pause');
+  if([7,24,31,44,49,65,69,79,82,86,95,98,104,120].includes(n))para.classList.add('pause');
   text.append(para);
   if(inserts[n])text.append(inserts[n]());
  }
@@ -250,7 +250,7 @@ function read(i){
   observer=new IntersectionObserver(entries=>entries.forEach(e=>{
    if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}
   }));
-  article.querySelectorAll('.text figure,.text aside,.text .quote,.cony-reveal,.hong-reveal,.wang-reveal,.b-reveal,.sc-reveal').forEach(e=>observer.observe(e));
+  article.querySelectorAll('.text figure,.text aside,.text .quote,.cony-reveal,.hong-reveal,.wang-reveal,.b-reveal,.sc-reveal,.sp-reveal').forEach(e=>observer.observe(e));
  }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause())});
@@ -298,4 +298,5 @@ else if(location.hash==='#hong')read(2);
 else if(location.hash==='#cony')read(3);
 else if(location.hash==='#behind')read(4);
 else if(location.hash==='#screen')read(5);
+else if(location.hash==='#spring')read(6);
 else show('cover');
