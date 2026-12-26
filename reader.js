@@ -151,18 +151,6 @@ function bar(value,max,label,digits=2){
  track.append(fill);row.append(track,el('strong','',value.toFixed(digits)+label));
  return row;
 }
-function frequency(){
- const fig=switcher('受访老年人多久发布一次短视频？',['占比','人数'],(plot,unit)=>{
-  const counts=[496,397,552,468,79],pct=[24.90,19.93,27.71,23.49,3.97];
-  ['从不发','很少发','偶尔发','经常发','总是发'].forEach((name,k)=>{
-   const label=el('div','cat',name);
-   label.append(el('small','',['从未发布','约半年到一年一次','约三个月到半年一次','几乎每周','几乎每天'][k]));
-   plot.append(label,unit?bar(counts[k],600,' 人',0):bar(pct[k],30,'%'));
-  });
- });
- fig.append(el('figcaption','','来源　《老年人情感关怀与短视频使用价值研究报告》图 3'),original(1,'查看发布频率原图'));
- return fig;
-}
 function social(){
  const groups=[
   [['每天多次',31.76,31.94],['几乎每天一次',30.90,31.85],['每周三四次或更少',23.24,26.61]],
@@ -218,16 +206,16 @@ const inserts={
  28:()=>clip(8,'力量举王阿姨','转身摸脚'),
  43:()=>album('60后红姐',['1-0','1-1','1-2','6-0','6-1','6-2']),
  65:()=>album('Cony姐姐',['3-0','3-1','3-2','3-3','7-0'],'翻看 Cony 姐姐的笔记照片'),
- 92:frequency,116:social
+ 93:()=>screenAudience(),116:social
 };
-const quotes=[2,10,43,59,64,71,84,102,122];
+const quotes=[2,10,43,59,64,71,84,96,100,122];
 const edition=button('文字版',()=>{
  illustrated[page]=!illustrated[page];
  read(page);
 },false);
 edition.id='edition';edition.hidden=true;
 $('#outline').before(edition);
-const scrollStories=[window.streetStory,window.wangStory,window.hongStory,window.conyStory,window.behindStory];
+const scrollStories=[window.streetStory,window.wangStory,window.hongStory,window.conyStory,window.behindStory,window.screenStory];
 const illustrated=scrollStories.map(Boolean);
 function read(i){
  const p=pages[i];page=i;chime();show('story');
@@ -246,8 +234,7 @@ function read(i){
   const n=Number(id),para=el('p','passage',i===0?body.split('\n\n').map(t=>t.replaceAll('\n','')).join('\n\n'):body);
   para.dataset.line=id;
   if(quotes.includes(n))para.classList.add('quote');
-  if([105,106].includes(n))para.classList.add('comment');
-  if([7,24,31,44,49,65,69,79,82,86,95,104,119].includes(n))para.classList.add('pause');
+  if([7,24,31,44,49,65,69,79,82,86,95,98,104,119].includes(n))para.classList.add('pause');
   text.append(para);
   if(inserts[n])text.append(inserts[n]());
  }
@@ -263,7 +250,7 @@ function read(i){
   observer=new IntersectionObserver(entries=>entries.forEach(e=>{
    if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}
   }));
-  article.querySelectorAll('.text figure,.text aside,.text .quote,.cony-reveal,.hong-reveal,.wang-reveal,.b-reveal').forEach(e=>observer.observe(e));
+  article.querySelectorAll('.text figure,.text aside,.text .quote,.cony-reveal,.hong-reveal,.wang-reveal,.b-reveal,.sc-reveal').forEach(e=>observer.observe(e));
  }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause())});
@@ -310,4 +297,5 @@ else if(location.hash==='#wang')read(1);
 else if(location.hash==='#hong')read(2);
 else if(location.hash==='#cony')read(3);
 else if(location.hash==='#behind')read(4);
+else if(location.hash==='#screen')read(5);
 else show('cover');
