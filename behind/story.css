@@ -1,0 +1,60 @@
+/* 镜头背后 · film-strip lettering and margin illustrations from the layout */
+.art:has(>img[src="behind/edit.webp"]){background:linear-gradient(150deg,#f4e0c7,#ffefd4 55%,#ebd2b7)}
+.art>img[src="behind/edit.webp"]{object-fit:contain;padding:4%;object-position:center}
+.behind-paper{
+ --film:#385976;--rust:#aa421d;
+ position:relative;overflow:hidden;padding:6% 0 2%;background:var(--paper);color:#211c17;
+ font:600 clamp(16px,4.2vw,24px)/1.68 var(--kai)
+}
+.large .behind-paper{font-size:clamp(21px,5.25vw,29px)}
+.behind-paper img{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
+.behind-paper h2{width:83%;margin:0 0 4.8% 11%}
+.behind-paper p{position:relative;width:83.4%;margin:auto;text-align:justify;text-align-last:left;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
+.behind-paper p+p{margin-top:1.06em}
+.behind-paper strong{font-weight:inherit;color:var(--rust)}
+.behind-paper .b-edge{position:absolute;bottom:0;width:9%;max-width:none}
+.behind-paper .b-left{left:-9.6%}
+.behind-paper .b-right{right:-9.6%}
+.behind-paper .b-camera{bottom:-.55em}
+.b-switch,.b-scene{position:relative;display:block;width:100%;margin:4.5% auto}
+.b-switch:focus-visible,.b-photo .h-shutter:focus-visible{outline-offset:-4px}
+.b-frames{display:grid;place-items:center;width:64%;aspect-ratio:1.75;margin:auto}
+.b-frames img{grid-area:1/1}
+.behind-paper .b-screens{top:-6%;left:1%;width:9.4%}
+.b-guide,.b-photo .h-shutter span{
+ display:flex;align-items:center;justify-content:center;gap:.36em;
+ color:var(--film);font:600 clamp(13px,3.5vw,17px)/1.55 var(--sans)
+}
+.b-guide{margin-top:2%}
+.b-guide i{width:.46em;height:.46em;background:#bbcad3;border-radius:50%}
+.b-guide i.on{background:var(--rust)}
+.b-guide i:last-child{margin-right:.42em}
+.behind-paper .b-review,.behind-paper .b-portrait,.behind-paper .b-talk{width:58%;margin:auto}
+.behind-paper .b-compare{top:-20%;right:0;width:11%}
+.behind-paper .b-dress{left:.5%;bottom:-14%;width:6.8%}
+.behind-paper .b-prints{top:-10%;right:1%;width:10%}
+.b-photo{padding-bottom:max(36px,7%)}
+.b-photo .h-shutter{inset:0;width:100%;height:100%;transform:none;align-items:flex-end}
+.b-photo .h-shutter:before{display:none}
+.b-photo .h-shutter span{position:static;transform:none;background:transparent;border:0;box-shadow:none;padding:0}
+.b-photo .h-focus{left:33%;top:2%;width:17%;height:23%}
+.behind-paper .b-listen{left:2%;bottom:-5%;width:10%}
+.b-message{position:relative;width:78%;margin:4% auto 8%;padding:5% 6%;isolation:isolate}
+.b-message .b-note{position:absolute;inset:0;height:100%;z-index:-1}
+.b-message p{width:100%;text-align:left}
+.b-message .b-hands{width:26%;position:absolute;left:-6%;top:83%}
+.b-message .b-tablet{width:14%;right:-13%;top:-17%}
+.behind-paper .b-care{bottom:-.95em;width:9.5%;right:-9.8%}
+.behind-paper .b-media{bottom:-.95em}
+.behind-paper .b-question{width:6.5%;right:-8%}
+.behind-paper .b-contract{width:62%;margin:auto}
+.behind-paper .b-desk{width:28%;margin:1% 1.5% 0 auto}
+@media(prefers-reduced-motion:no-preference){
+ .behind-paper h2{animation:behindCut .78s ease-out}
+ .b-reveal.seen{animation:behindEnter .65s ease-out}
+ .b-switch.seen .b-frames img:not([hidden]){animation:behindCut .42s ease-out}
+ .b-message.seen .b-hands{animation:behindEnter .62s .25s ease-out both}
+ .b-message.seen p{animation:behindCut 1s .18s ease-out both}
+ @keyframes behindCut{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes behindEnter{from{opacity:0;transform:translateY(12px)}}
+}

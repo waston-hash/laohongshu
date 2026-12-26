@@ -220,14 +220,14 @@ const inserts={
  65:()=>album('Cony姐姐',['3-0','3-1','3-2','3-3','7-0'],'翻看 Cony 姐姐的笔记照片'),
  92:frequency,116:social
 };
-const quotes=[2,10,43,59,64,71,77,102,122];
+const quotes=[2,10,43,59,64,71,84,102,122];
 const edition=button('文字版',()=>{
  illustrated[page]=!illustrated[page];
  read(page);
 },false);
 edition.id='edition';edition.hidden=true;
 $('#outline').before(edition);
-const scrollStories=[window.streetStory,window.wangStory,window.hongStory,window.conyStory];
+const scrollStories=[window.streetStory,window.wangStory,window.hongStory,window.conyStory,window.behindStory];
 const illustrated=scrollStories.map(Boolean);
 function read(i){
  const p=pages[i];page=i;chime();show('story');
@@ -247,11 +247,8 @@ function read(i){
   para.dataset.line=id;
   if(quotes.includes(n))para.classList.add('quote');
   if([105,106].includes(n))para.classList.add('comment');
-  if([7,24,31,44,49,65,69,80,83,95,104,119].includes(n))para.classList.add('pause');
-  if(n===86){
-   const aside=el('aside','policy');
-   aside.append(el('b','','政策摘记　/　乐享银龄'),para);text.append(aside);
-  }else text.append(para);
+  if([7,24,31,44,49,65,69,79,82,86,95,104,119].includes(n))para.classList.add('pause');
+  text.append(para);
   if(inserts[n])text.append(inserts[n]());
  }
  const end=el('div','ending');
@@ -266,7 +263,7 @@ function read(i){
   observer=new IntersectionObserver(entries=>entries.forEach(e=>{
    if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}
   }));
-  article.querySelectorAll('.text figure,.text aside,.text .quote,.cony-reveal,.hong-reveal,.wang-reveal').forEach(e=>observer.observe(e));
+  article.querySelectorAll('.text figure,.text aside,.text .quote,.cony-reveal,.hong-reveal,.wang-reveal,.b-reveal').forEach(e=>observer.observe(e));
  }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause())});
@@ -312,4 +309,5 @@ if(location.hash==='#tuojie')read(0);
 else if(location.hash==='#wang')read(1);
 else if(location.hash==='#hong')read(2);
 else if(location.hash==='#cony')read(3);
+else if(location.hash==='#behind')read(4);
 else show('cover');
