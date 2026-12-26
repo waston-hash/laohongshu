@@ -11,10 +11,10 @@ function streetStory(p){
  const shell=el('div','walk-shell');
  const photos={hi:'第一次面对镜头',dress:'夏天的半袖旗袍',sew:'自己动手改衣服',rig:'整理直播设备'};
  const words=[['Hot dry noodles','热干面'],['Lotus root soup','藕汤'],['Yellow Crane Tower','黄鹤楼'],['East Lake','东湖']];
- const sizes={"branch":[223,147],"cloud":[205,53],"down":[124,67],"dress":[248,267],"edit":[133,103],"flower":[116,104],"food":[1080,1540],"gym":[125,83],"hello":[584,318],"hi":[232,272],"line":[279,15],"live":[1080,1490],"mast":[935,254],"phone":[282,383],"quill":[164,104],"rig":[248,267],"sew":[247,272],"street":[1080,980],"study":[1080,1562],"tour":[1080,2656],"tower":[135,128],"walker":[102,244],"wave":[121,286]};
+ const sizes={"branch":[223,147],"cloud":[205,53],"down":[124,67],"dress":[172,198],"edit":[133,103],"flower":[116,104],"food":[1080,1540],"gym":[125,83],"hello":[584,318],"hi":[170,198],"line":[279,15],"live":[1080,1490],"mast":[935,254],"phone":[282,383],"quill":[164,104],"rig":[196,210],"sew":[186,204],"street":[1080,980],"study":[1080,1562],"tour":[1080,2656],"tower":[135,128],"walker":[102,244],"wave":[121,286]};
  const compact=matchMedia('(max-width:600px)').matches;
  const source=name=>compact&&['street','food','tour','study','live'].includes(name)?'fast/':'jianghan/v5/';
- const art=(name,alt='',eager=false)=>`<img width="${sizes[name][0]}" height="${sizes[name][1]}" class="art-${name}" src="${source(name)}${name}.webp?v=tuo6" alt="${alt}" ${eager?'':'loading="lazy" fetchpriority="low"'} decoding="async">`;
+ const art=(name,alt='',eager=false)=>`<img width="${sizes[name][0]}" height="${sizes[name][1]}" class="art-${name}" src="${source(name)}${name}.webp?v=${["live","food","study","tour","sew","dress","hi","rig"].includes(name)?'tuo7':'tuo6'}" alt="${alt}" ${eager?'':'loading="lazy" fetchpriority="low"'} decoding="async">`;
  const photo=name=>`<button class="snapshot snap-${name}" aria-label="放大插画 · ${photos[name]}">${art(name,photos[name])}</button>`;
  const movie=(id,title)=>`<button class="play-walk" data-film="${id}"><span aria-hidden="true">▶</span>${title}</button>`;
  shell.innerHTML=`

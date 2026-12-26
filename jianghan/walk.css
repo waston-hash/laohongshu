@@ -64,12 +64,11 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
 /* Coordinates of the four paper notes on the 1080 × 1562 study illustration. */
 .notes{position:absolute;inset:0;pointer-events:none}
 .notes button{pointer-events:auto;position:absolute;min-height:0;left:calc(var(--x)*100% / 1080);top:calc(var(--y)*100% / 1562);width:calc(var(--w)*100% / 1080);height:calc(var(--h)*100% / 1562)}
-.notes button:nth-child(1){--x:373;--y:221;--w:113;--h:131}
-.notes button:nth-child(2){--x:508;--y:201;--w:128;--h:142}
-.notes button:nth-child(3){--x:660;--y:180;--w:139;--h:154}
-.notes button:nth-child(4){--x:826;--y:159;--w:139;--h:163}
-.notes button span{display:grid;place-items:center;position:absolute;inset:0;clip-path:polygon(0 10%,100% 0,99% 94%,0 100%);color:#782f19;background:radial-gradient(circle at 48% 7%,#f8997b 6%,transparent 7%),linear-gradient(130deg,#ffebc6,#ffe4ac);font:600 clamp(11px,3.25vw,20px)/1 var(--serif);white-space:nowrap;opacity:0;transform:rotateY(90deg)}
-.notes button:nth-child(4) span{padding-bottom:14%;clip-path:polygon(0 10%,100% 0,99% 95%,57% 98%,59% 84%,48% 76%,35% 75%,20% 83%,0 96%)}
+.notes button:nth-child(1){--x:362;--y:273;--w:124;--h:141}
+.notes button:nth-child(2){--x:509;--y:263;--w:132;--h:151}
+.notes button:nth-child(3){--x:667;--y:252;--w:145;--h:161}
+.notes button:nth-child(4){--x:839;--y:238;--w:147;--h:171}
+.notes button span{display:grid;place-items:center;position:absolute;inset:0;clip-path:polygon(0 8%,100% 0,100% 98%,0 100%);color:#782f19;background:radial-gradient(circle at 48% 7%,#f8997b 6%,transparent 7%),linear-gradient(130deg,#ffebc6,#ffe4ac);font:600 clamp(11px,3.25vw,20px)/1 var(--serif);white-space:nowrap;opacity:0;transform:rotateY(90deg)}
 .notes [aria-pressed=true] span{opacity:1;transform:none}
 .notes button:focus-visible{outline:2px dashed #a74122;outline-offset:1px}
 .notepaper{position:absolute;bottom:0;left:16%;width:77%;background:url(v5/memo.webp) center/100% 100% no-repeat;padding:6% 4% 4%;z-index:1}

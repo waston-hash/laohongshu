@@ -42,26 +42,17 @@ function behindStory(chapter){
  edge(paragraph(75,'未必是整条视频唯一的创作者'),'camera',true);
  paragraph(76);
 
- const flip=el('button','b-switch b-reveal');
- const frames=el('span','b-frames'),caption=el('span','b-guide');
+ const sequence=el('figure','b-scene b-reveal');
+ const frames=el('div','b-frames');
  const slides=[picture('edit','拍摄王阿姨的训练，剪辑后上传视频'),picture('phone','手机里的训练画面和剪辑片段')];
- const dots=slides.map(()=>el('i'));
- frames.append(...slides);caption.append(...dots,'点击画面切换');
- flip.append(frames,caption);edge(flip,'screens');paper.append(flip);
- let current=0;
- function select(index){
-  current=index;
-  slides.forEach((img,i)=>{
-   img.hidden=i!==current;
-   dots[i].classList.toggle('on',i===current);
-  });
-  flip.setAttribute('aria-label',slides[current].alt+'，第'+(index+1)+'幅，共两幅。点击画面切换');
- }
- select(0);
- flip.onclick=()=>select(1-current);
- flip.onkeydown=e=>{
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();flip.click()}
+ // Both frames must be ready before fading out the first.
+ const ready=()=>{
+  if(slides.every(img=>img.naturalWidth))frames.classList.add('ready');
  };
+ slides.forEach(img=>img.addEventListener('load',ready,{once:true}));
+ frames.append(...slides);
+ sequence.append(frames);edge(sequence,'screens');paper.append(sequence);
+ ready();
  edge(paragraph(77),'landscape');
  paragraph(78,'亦师亦友');
  const review=scene('review','王阿姨和儿子在电脑前一起看训练视频');
@@ -70,9 +61,7 @@ function behindStory(chapter){
  paragraph(80);
 
  const portrait=scene('portrait','女儿举起手机，为穿黑色长裙的红姐拍照');
- portrait.classList.add('h-camera','b-photo');
  edge(portrait,'prints',true);
- hongAlbum(portrait,shell);
  paragraph(81,'子女往往是最适合求助的人','进入网络世界的引路人');
  edge(scene('talk','两代人坐在桌边商量创作分工'),'listen');
  paragraph(82,'影响作品的内容','分工','自己的判断');
