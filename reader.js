@@ -15,20 +15,12 @@ function button(text,fn,primary=true){
  if(primary)b.insertAdjacentHTML('beforeend','<svg><use href="#icon-right"/></svg>');
  return b;
 }
-function art(p){
- const f=el('figure','art'),img=el('img');
- if(p.collage){
-  f.classList.add('mosaic');
-  for(const person of pages.slice(0,4))f.append(art(person));
-  return f;
- }
- img.alt=p.name;img.src=p.image;
- if(p.panel){
-   f.classList.add('panel');
-   f.style.setProperty('--offset',[-.45,-101.5,-202.45][p.panel-1]+'%');
- }
- if(p.pos)f.style.setProperty('--pos',p.pos);
- f.append(img);return f;
+function chapterCover(p){
+ const frame=el('figure','art'),img=el('img');
+ img.alt=p.imageAlt;
+ img.src=p.image;
+ frame.append(img);
+ return frame;
 }
 function label(p,i){
  return '第'+'一二三四五六七'[i]+'章　'+(i<4?p.name+' · ':'')+p.role;
@@ -85,7 +77,7 @@ function openPage(i,animate=true){
  copy.append(el('div','kicker',label(p,i)),el('h2','',p.title),el('p','',p.intro));
 
  copy.append(button('阅读本章',()=>read(i)));
- leaf.append(i===0?streetCover():i===1?art({name:p.name,image:'wang/cover.webp'}):i===2?art({name:p.name,image:'hong/cover.webp'}):i===3?art({name:p.name,image:'cony/reading.webp'}):art(p),copy);
+ leaf.append(chapterCover(p),copy);
  if(flip){
   old.getAnimations().forEach(a=>a.cancel());old.style.cssText='';
   leaves.replaceChildren(old,leaf);old.inert=true;
