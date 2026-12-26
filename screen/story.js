@@ -9,7 +9,7 @@ function screenAudience(){
  tabs.setAttribute('role','group');
  tabs.setAttribute('aria-label','图表视图');
  panel.setAttribute('aria-live','polite');
- chart.append(title,tabs,panel);
+ chart.append(title,tabs,panel,el('figcaption','sc-source','来源　CSM《第七次短视频用户年度调查报告（2024年）》'));
 
  const reach=58;
  const ages=[['30—49 岁',37.7],['50 岁及以上',32.8]];
@@ -74,7 +74,7 @@ function screenAudience(){
 function screenWordCloud(){
  const fig=el('figure','sc-cloud sc-reveal');
  const img=el('img');
- img.src='screen/words.svg';
+ img.src='screen/words.svg?v=screen3';
  img.alt='词云中较大的词有可爱、生活、老师、女生、喜欢、学习、羡慕、退休等';
  img.width=1224;img.height=689;img.loading='lazy';
  const open=button('',()=>{
@@ -87,7 +87,8 @@ function screenWordCloud(){
  },false);
  open.setAttribute('aria-label','放大查看词云');
  open.setAttribute('aria-haspopup','dialog');
- open.append(img);fig.append(open);
+ open.append(img);
+ fig.append(open,el('figcaption','sc-source','来源　词频爬取自小红书8条视频下的1146条评论'));
  return fig;
 }
 

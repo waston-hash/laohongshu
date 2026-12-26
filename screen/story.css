@@ -46,14 +46,14 @@
 .sc-second-tag{top:7%;right:14%}
 
 /* Interactive figure, also available in the text edition. */
-.sc-chart{
+.sc-chart,.sc-cloud{
  --navy:#355576;--orange:#b34a29;--peach:#ecad66;
  color:var(--navy);background:#faf0da;border-block:1px solid #dec8a3;
  padding:5% 5.2% 4%;font:500 clamp(14px,3.5vw,18px)/1.5 var(--sans);
  font-variant-numeric:tabular-nums;container-type:inline-size
 }
-.sc-paper .sc-chart{width:90%;margin:8% auto 6%}
-.sc-chart h3{font:bold 1.33em/1.45 var(--kai);text-align:center;letter-spacing:.03em}
+.sc-paper :is(.sc-chart,.sc-cloud){width:90%;margin:8% auto 6%}
+.sc-chart h3{font:bold 1.33em/1.45 var(--sans);text-align:center;letter-spacing:.03em}
 .sc-tabs{display:flex;justify-content:center;gap:1.5em;margin:.6em auto 1em;border-bottom:1px solid #dbc8ab}
 .sc-tabs button{min-height:44px;position:relative;color:#665545;font-weight:600}
 .sc-tabs button[aria-pressed=true]{color:var(--orange)}
@@ -83,16 +83,15 @@
  .sc-legend button{padding-inline:0}
  .sc-ring strong{font-size:6cqi}
 }
-.sc-cloud{width:74%;position:relative;isolation:isolate}
-.sc-paper .sc-cloud{width:60%;margin:6% auto}
-.sc-cloud button{display:block;width:100%;cursor:zoom-in;border:clamp(2px,.66vw,5px) solid #66879b;background:#fffcf7}
+.sc-source{
+ border-top:1px dashed #c6ae87;margin-top:1.2em;padding-top:.85em;
+ font:400 min(14px,3.72cqi)/1.55 var(--sans);color:#69523c;
+ text-align:left;white-space:nowrap;letter-spacing:normal
+}
+.sc-cloud button{display:block;width:100%;cursor:zoom-in}
 .sc-cloud img{display:block;width:100%;height:auto}
-.sc-cloud:before,.sc-cloud:after{content:'';position:absolute;width:12%;aspect-ratio:1;z-index:-1;background:radial-gradient(circle at 36% 62%,#dc745f 38%,transparent 40%),radial-gradient(circle at 64% 38%,#eeb27e 38%,transparent 40%)}
-.sc-cloud:before{top:-10%;right:-5%}
-.sc-cloud:after{bottom:-10%;left:-5%;transform:rotate(180deg)}
-@media(max-width:600px){.sc-paper .sc-cloud{width:78%;margin:8% auto}}
-#zoom:has(.cloud-full){background:#fffcf7}
-#zoom:has(.cloud-full) button{left:0;margin-left:0;width:100%;justify-content:flex-end;background:#fffcf7}
+#zoom:has(.cloud-full){background:#faf0da}
+#zoom:has(.cloud-full) button{left:0;margin-left:0;width:100%;justify-content:flex-end;background:#faf0da}
 #zoom img.cloud-full{width:clamp(780px,96vw,1224px);height:auto;max-width:none;max-height:none}
 @media(prefers-reduced-motion:no-preference){
  .sc-paper h2{animation:screenTitle .75s ease-out}
