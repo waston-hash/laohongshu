@@ -54,7 +54,6 @@ $('#sound').onclick=async()=>{
 function show(target){
  streetObserver?.disconnect();mode=target;
  if(target==='cover')document.documentElement.classList.remove('direct-chapter');
- if(target!=='story') $('#edition').hidden=true;
  document.querySelectorAll('video').forEach(v=>v.pause());
  $('#type').hidden=target!=='story';
  $('#sound').hidden=target==='story';
@@ -199,58 +198,32 @@ function album(person,files,heading){
  fig.append(strip,caption);return fig;
 }
 const inserts={
- 4:()=>clip(5,'武汉坨姐','江汉路夜游'),
- 13:()=>clip(2,'武汉坨姐','江汉关大楼下'),
- 19:()=>wangBakery(),
  25:()=>clip(4,'力量举王阿姨','变式训练'),
  28:()=>clip(8,'力量举王阿姨','转身摸脚'),
  43:()=>album('60后红姐',['1-0','1-1','1-2','6-0','6-1','6-2']),
  65:()=>album('Cony姐姐',['3-0','3-1','3-2','3-3','7-0'],'翻看 Cony 姐姐的笔记照片'),
- 93:()=>screenAudience(),98:()=>screenWordCloud(),116:social
 };
-const quotes=[2,10,43,59,64,71,84,96,100,119];
-const edition=button('文字版',()=>{
- illustrated[page]=!illustrated[page];
- read(page);
-},false);
-edition.id='edition';edition.hidden=true;
-$('#outline').before(edition);
 const scrollStories=[window.streetStory,window.wangStory,window.hongStory,window.conyStory,window.behindStory,window.screenStory,window.springStory];
-const illustrated=scrollStories.map(Boolean);
 function read(i){
  const p=pages[i];page=i;chime();show('story');
- const hasScroll=!!scrollStories[i];
- const walk=hasScroll&&illustrated[i];
- edition.hidden=!hasScroll;
- edition.textContent=walk?'文字版':'长卷版';
  $('.bar b').textContent=number(i+1)+' / 07';
  const article=$('article'),text=el('div','text');
- article.classList.toggle('walk',walk);
- article.classList.toggle('cony',walk&&i===3);
- article.classList.toggle('hong',walk&&i===2);
- if(!walk)text.append(el('div','kicker',label(p,i)),el('h2','',p.title));
- for(const [id,body] of Object.entries(p.body)){
-  if(walk&&(i!==0||Number(id)<=14))continue;
-  const n=Number(id),para=el('p','passage',i===0?body.split('\n\n').map(t=>t.replaceAll('\n','')).join('\n\n'):body);
-  para.dataset.line=id;
-  if(quotes.includes(n))para.classList.add('quote');
-  if([7,24,31,44,49,65,69,79,82,86,95,98,104,120].includes(n))para.classList.add('pause');
-  text.append(para);
-  if(inserts[n])text.append(inserts[n]());
- }
+ article.classList.add('walk');
+ article.classList.toggle('cony',i===3);
+ article.classList.toggle('hong',i===2);
  const end=el('div','ending');
  end.append(button(i===last?'合卷 · 回到封面':'下一章 · '+(pages[i+1].name),()=>i===last?home():read(i+1)),
  button('返回书页',back,false));
  text.append(end);
- const scene=walk?scrollStories[i](p):art(p);
+ const scene=scrollStories[i](p);
  article.replaceChildren(scene,text);
- if(walk&&i===0) bindStreet(article);
+ if(i===0) bindStreet(article);
  article.focus({preventScroll:true});window.scrollTo(0,0);progress();observer?.disconnect();
  if('IntersectionObserver' in window&&!reduce.matches){
   observer=new IntersectionObserver(entries=>entries.forEach(e=>{
    if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}
   }));
-  article.querySelectorAll('.text figure,.text aside,.text .quote,.cony-reveal,.hong-reveal,.wang-reveal,.b-reveal,.sc-reveal,.sp-reveal').forEach(e=>observer.observe(e));
+  article.querySelectorAll('.cony-reveal,.hong-reveal,.wang-reveal,.b-reveal,.sc-reveal,.sp-reveal').forEach(e=>observer.observe(e));
  }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause())});

@@ -1,5 +1,4 @@
 /* Wuhan city girl — chapter one */
-#edition{font:600 14px var(--sans);color:var(--red);padding:0 6px}
 .art.street-cover{background:#fff0d5}
 .art.street-cover img:first-child{object-position:50% 50%}
 .art.street-cover .cover-host{position:absolute;left:50%;bottom:9%;width:auto;height:64%;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(3px 8px 6px #61301b36)}
@@ -99,7 +98,6 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
 #zoom:has(img[src*="jianghan/v5/"]) button{background:var(--paper)}
 
 @media(max-width:374px){
- #edition{font-size:13px;padding-inline:2px}
  .large .notepaper{left:3%;width:94%;padding:1.9em 4% 1em}
 }
 .movie{width:min(92vw,418px);padding:0 10px 10px;max-height:94vh;max-height:94dvh}

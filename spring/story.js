@@ -73,25 +73,29 @@ function springStory(chapter){
  return shell;
 }
 
-// The three rings sit over the thumbs already painted into the PSD.
+// Centers in the original 578 × 381 artwork, clockwise from the top.
 function springCircle(image){
  const play=el('button','sp-circle-play sp-reveal');
  const frame=el('span','sp-network');
  frame.append(image);
- const rings=[[30.9,22.3],[57.7,63.5],[4.7,64]].map(([x,y])=>{
-  const ring=el('span','sp-pulse');
-  ring.style.left=x+'%';ring.style.top=y+'%';ring.setAttribute('aria-hidden','true');
-  frame.append(ring);return ring;
+ const thumbs=[[178,85],[334,241],[27,243]].map(([x,y])=>{
+  const thumb=el('span','sp-thumb');
+  thumb.style.backgroundImage='url("'+image.getAttribute('src')+'")';
+  thumb.style.setProperty('--center',100*x/image.width+'% '+100*y/image.height+'%');
+  thumb.setAttribute('aria-hidden','true');
+  frame.append(thumb);
+  return thumb;
  });
- const hint=el('span','sp-hint','点一下，让赞传一圈');
- play.append(frame,hint);
+ play.append(frame,el('span','sp-hint','点一下，让赞传一圈'));
  play.onclick=()=>{
-  const still=reduce.matches;
-  rings.forEach((ring,i)=>{
-   ring.getAnimations().forEach(a=>a.cancel());
-   ring.animate(still?[{opacity:1},{opacity:1}]:[
-    {opacity:0,scale:'.72'},{opacity:1,scale:'1.12',offset:.28},{opacity:0,scale:'1.65'}
-   ],{duration:still?850:880,delay:still?0:i*430,easing:'ease-out'});
+  const frames=reduce.matches
+   ? [{filter:'brightness(1)'},{filter:'brightness(1.45)'},{filter:'brightness(1)'}]
+   : [{transform:'scale(1)'},{transform:'scale(1.62)',offset:.45},{transform:'scale(1)'}];
+  thumbs.forEach((thumb,i)=>{
+   thumb.getAnimations().forEach(a=>a.cancel());
+   thumb.animate(frames.map(frame=>({...frame,visibility:'visible'})),{
+    duration:520,delay:i*530,easing:'ease-in-out'
+   });
   });
  };
  return play;
