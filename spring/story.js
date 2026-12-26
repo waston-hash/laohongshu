@@ -75,28 +75,15 @@ function springStory(chapter){
 
 // Centers in the original 578 × 381 artwork, clockwise from the top.
 function springCircle(image){
- const play=el('button','sp-circle-play sp-reveal');
- const frame=el('span','sp-network');
- frame.append(image);
- const thumbs=[[178,85],[334,241],[27,243]].map(([x,y])=>{
+ const figure=el('figure','sp-network sp-reveal');
+ figure.append(image);
+ [[178,85],[334,241],[27,243]].forEach(([x,y],i)=>{
   const thumb=el('span','sp-thumb');
   thumb.style.backgroundImage='url("'+image.getAttribute('src')+'")';
   thumb.style.setProperty('--center',100*x/image.width+'% '+100*y/image.height+'%');
+  thumb.style.animationDelay=(650+i*530)+'ms';
   thumb.setAttribute('aria-hidden','true');
-  frame.append(thumb);
-  return thumb;
+  figure.append(thumb);
  });
- play.append(frame,el('span','sp-hint','点一下，让赞传一圈'));
- play.onclick=()=>{
-  const frames=reduce.matches
-   ? [{filter:'brightness(1)'},{filter:'brightness(1.45)'},{filter:'brightness(1)'}]
-   : [{transform:'scale(1)'},{transform:'scale(1.62)',offset:.45},{transform:'scale(1)'}];
-  thumbs.forEach((thumb,i)=>{
-   thumb.getAnimations().forEach(a=>a.cancel());
-   thumb.animate(frames.map(frame=>({...frame,visibility:'visible'})),{
-    duration:520,delay:i*530,easing:'ease-in-out'
-   });
-  });
- };
- return play;
+ return figure;
 }

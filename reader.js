@@ -221,7 +221,12 @@ function read(i){
  article.focus({preventScroll:true});window.scrollTo(0,0);progress();observer?.disconnect();
  if('IntersectionObserver' in window&&!reduce.matches){
   observer=new IntersectionObserver(entries=>entries.forEach(e=>{
-   if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}
+   if(e.target.classList.contains('sp-network')){
+    e.target.classList.toggle('seen',e.isIntersecting);
+   }else if(e.isIntersecting){
+    e.target.classList.add('seen');
+    observer.unobserve(e.target);
+   }
   }));
   article.querySelectorAll('.cony-reveal,.hong-reveal,.wang-reveal,.b-reveal,.sc-reveal,.sp-reveal').forEach(e=>observer.observe(e));
  }
