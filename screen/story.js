@@ -96,13 +96,13 @@ function screenStory(chapter){
  const shell=el('div','walk-shell'),paper=el('section','sc-paper');
  shell.append(paper);
  paper.setAttribute('aria-label',chapter.title);
- const sizes={"title":[872,199],"feed":[61,94],"photos":[229,96],"likes":[99,77],"viewers":[721,373],"group":[139,90],"book":[126,80],"bed":[91,117],"frame":[662,280],"send":[142,95],"hearts":[80,56],"listen":[185,114],"bubble":[819,232],"cups":[170,100],"writing":[1233,825],"shots":[195,127],"stories":[646,425],"cart":[122,78],"receipt":[90,63],"couple":[786,482],"first":[225,137],"second":[198,125],"pay":[130,93],"end":[353,233]};
+ const sizes={"title":[1080,422],"likes":[85,66],"viewers":[734,379],"group":[139,90],"bed":[79,102],"frame":[676,283],"send":[142,95],"hearts":[80,56],"listen":[151,93],"writing":[1351,992],"shots":[144,94],"stories":[647,430],"cart":[105,67],"receipt":[90,63],"couple":[788,485],"first":[225,137],"second":[198,125],"end":[314,209],"photos":[167,70]};
  function art(key,alt=''){
   const img=el('img','sc-'+key);
   [img.width,img.height]=sizes[key];
   img.alt=alt;
   if(key!=='title')img.loading='lazy';
-  img.src='screen/'+key+'.webp';
+  img.src='screen/plates/'+key+'.webp';
   return img;
  }
  function copy(id,...phrases){
@@ -134,39 +134,35 @@ function screenStory(chapter){
  }
  const heading=el('h2');
  heading.append(art('title',chapter.title));paper.append(heading);
- margin(copy(89),'feed');
- const scale=copy(90,'3000万','1亿');
+ const scale=copy(89,'2024年底','3000万','1亿','记录生活');
  scale.className='sc-scale';
- margin(scale,'photos',true);
- margin(copy(91,'非主流','年轻人'),'likes');
- copy(92,'不同的观众');
+ margin(scale,'likes');
+ margin(copy(90,'共鸣'),'photos',true);
+ copy(91,'年轻人');
  scene('viewers','银发创作者的不同作品，吸引了各个年龄段的观众');
- margin(copy(93,'58%','37.7%','32.8%','较高'),'group',true);
+ margin(copy(92,'58%','30—49','37.7%','50岁及以上','32.8%','20—29','较高','不同年龄'),'group',true);
  paper.append(screenAudience());
- margin(copy(94,'温情和陪伴','反差','同龄人','生活经验和实用信息'),'book');
- margin(copy(95,'中年','日常','幽默','生活道理','更真实','更亲近'),'bed',true);
- quote(96,'frame');
- margin(copy(97,'年轻人','年龄相近的朋友'),'send',true);
- copy(98,'偶然遇见');
+ copy(93,'日常','“更真实”“更亲近”');
+ margin(quote(94,'frame'),'bed');
+ copy(95,'年轻人','年龄相近');
+ margin(copy(96,'偶然遇见','代际反差'),'send',true);
  paper.append(screenWordCloud());
- copy(99,'对衰老的担忧');
- const remark=quote(100,'bubble');
- remark.append(art('cups'));margin(remark,'hearts');
- margin(copy(101,'太遥远','释然','启发'),'listen',true);
- copy(102,'长假','别盼着退休');
+ copy(97,'年轻读者','年轻人别总把想做的事留到“以后”');
  const writing=scene('writing','Cony姐姐读到年轻读者的留言，把自己的想法写进笔记');
+ margin(writing,'hearts');
  writing.classList.add('sc-letter');
  const words=el('div','sc-messages');
  words.setAttribute('aria-hidden','true');
- const quotes=Array.from(chapter.body[102].matchAll(/“([^”]+)”/g),m=>m[1]);
+ const quotes=Array.from(chapter.body[97].matchAll(/“([^”]+)”/g),m=>m[1]);
  // The final quoted word “以后” belongs only in the paragraph.
  for(const word of quotes.slice(0,3))words.append(el('span','',word));
  writing.append(words);
- margin(copy(103,'取舍','选择性','更多想要表达自己处境的老年人'),'shots',true);
+ margin(copy(98,'年轻人','温情和陪伴','反差','想象自己','对衰老的担忧','同龄人'),'listen',true);
+ copy(99,'片段','愿意分享','接纳','广泛而真实','社会意义');
  scene('stories','屏幕上的银发创作者呈现出不同的晚年生活');
- margin(copy(104,'交易'),'cart',true);
- margin(copy(105,'自然地介绍','牟利','信任'),'receipt');
- copy(106,'直接','帮衬','需要');
+ margin(copy(100,'遥远','松缓'),'shots',true);
+ margin(copy(101,'信任','货真价实'),'cart');
+ margin(copy(102,'日用品或地方特产','帮衬','需要','夸大效果'),'receipt',true);
  const shoppers=scene('couple','王先生关心自己的需要，林雨萱留意产品质量');
  shoppers.classList.add('sc-shopping');
  for(const [key,label] of [['first','自己需要'],['second','产品质量']]){
@@ -174,8 +170,7 @@ function screenStory(chapter){
   tag.setAttribute('aria-hidden','true');
   tag.append(art(key),el('b','',label));shoppers.append(tag);
  }
- margin(copy(107,'稳定','长期稳定','养老保障'),'pay',true);
- copy(108,'守住自己的选择','信任');
+ copy(103,'并不稳定','养老保障','补贴','情份');
  scene('end','');
  return shell;
 }

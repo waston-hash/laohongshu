@@ -3,10 +3,10 @@
 .art>img[src="behind/edit.webp"]{object-fit:contain;padding:4%;object-position:center}
 .behind-paper{
  --rust:#aa421d;
- position:relative;overflow:hidden;padding:6% 0 2%;background:var(--paper);color:#211c17;
+ position:relative;overflow:hidden;padding:0 0 2%;background:var(--paper);color:#211c17;
 }
 .behind-paper img{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
-.behind-paper h2{width:83%;margin:0 0 4.8% 11%}
+.behind-paper h2{width:100%;margin:0 0 1.3%}
 .behind-paper p{position:relative;width:83.4%;margin:auto;text-align:justify;text-align-last:left;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
 .behind-paper p+p{margin-top:1.06em}
 .behind-paper strong{font-weight:inherit;color:var(--rust)}
@@ -15,9 +15,8 @@
 .behind-paper .b-right{right:-9.6%}
 .behind-paper .b-camera{bottom:-.55em}
 .b-scene{position:relative;display:block;width:100%;margin:4.5% auto}
-.b-frames{display:grid;place-items:center;width:64%;aspect-ratio:1.75;margin:auto}
+.b-frames{display:grid;place-items:center;width:62%;aspect-ratio:661/387;margin:auto}
 .b-frames img{grid-area:1/1}
-.behind-paper .b-screens{top:-6%;left:1%;width:9.4%}
 .b-frames .b-phone{opacity:0}
 .b-reveal.seen .b-frames.ready img{animation:behindSlide 4s ease-in-out infinite}
 .b-reveal.seen .b-frames.ready .b-phone{animation-delay:-2s}
@@ -28,25 +27,16 @@
  .b-frames.ready .b-phone{animation-delay:-2s!important}
 }
 .behind-paper .b-review,.behind-paper .b-portrait,.behind-paper .b-talk{width:58%;margin:auto}
-.behind-paper .b-compare{top:-20%;right:0;width:11%}
-.behind-paper .b-dress{left:.5%;bottom:-14%;width:6.8%}
-.behind-paper .b-prints{top:-10%;right:1%;width:10%}
-.behind-paper .b-listen{left:2%;bottom:-5%;width:10%}
-.b-message{position:relative;width:78%;margin:4% auto 8%;padding:5% 6%;isolation:isolate}
-.b-message .b-note{position:absolute;inset:0;height:100%;z-index:-1}
-.b-message p{width:100%;text-align:left}
-.b-message .b-hands{width:26%;position:absolute;left:-6%;top:83%}
-.b-message .b-tablet{width:14%;right:-13%;top:-17%}
-.behind-paper .b-care{bottom:-.95em;width:9.5%;right:-9.8%}
-.behind-paper .b-media{bottom:-.95em}
-.behind-paper .b-question{width:6.5%;right:-8%}
+.behind-paper .b-hands{width:55%;margin:auto}
+.behind-paper .b-prints,.behind-paper .b-media{bottom:-.85em}
+.behind-paper .b-listen,.behind-paper .b-tablet{top:100%;width:14%}
+.behind-paper p:has(.b-listen)+p,.behind-paper p:has(.b-tablet)+p{margin-top:2.3em}
+.behind-paper .b-question{width:6.4%;bottom:-1em}
 .behind-paper .b-contract{width:62%;margin:auto}
 .behind-paper .b-desk{width:28%;margin:1% 1.5% 0 auto}
 @media(prefers-reduced-motion:no-preference){
  .behind-paper h2{animation:behindCut .78s ease-out}
  .b-reveal.seen{animation:behindEnter .65s ease-out}
- .b-message.seen .b-hands{animation:behindEnter .62s .25s ease-out both}
- .b-message.seen p{animation:behindCut 1s .18s ease-out both}
  @keyframes behindCut{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
  @keyframes behindEnter{from{opacity:0;transform:translateY(12px)}}
 }

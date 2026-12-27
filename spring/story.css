@@ -1,40 +1,38 @@
 /* 又一春 */
 .art:has(>img[src="spring/reader.webp"]){background:linear-gradient(155deg,#f2dfbf,#fffaec 55%,#e8dbb8)}
 .art>img[src="spring/reader.webp"]{object-fit:contain;object-position:center;padding:5%}
-.spring-paper{position:relative;overflow:hidden;background:var(--paper);color:#211812;padding:6.6% 0 7%;container-type:inline-size}
+.spring-paper{position:relative;overflow:hidden;background:var(--paper);color:#211812;padding:0 0 3%;container-type:inline-size}
 .spring-paper img{display:block;user-select:none;pointer-events:none;height:auto}
-.spring-paper h2 img{width:83.33%;margin:0 0 8% 10.45%}
+.spring-paper h2 img{width:100%;margin:0 0 1.3%}
 .sp-copy{position:relative;width:83.4%;margin:auto;text-align:justify;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
 .sp-copy strong{font-weight:inherit;color:#a43e1b}
 .sp-copy+.sp-copy{margin-top:1.1em}
-.sp-copy[data-copy="113"]+p,.sp-copy[data-copy="117"]+p{margin-top:1.85em}
 .sp-scene{margin:5% auto}
 .sp-scene img{margin:auto}
-.sp-online{width:69.3%}
 .sp-reader{width:55.6%}
 .sp-phone{width:62%}
 .sp-scene:last-child{margin:5% 0 0}
-.sp-community{width:103.25%;transform:translateX(-3.1%)}
+.sp-community{width:101.2%;transform:translateX(-1.2%)}
 .sp-edge{position:absolute;bottom:-.25em;width:9.3%}
 .sp-left{left:-9.6%}
 .sp-right{right:-9.6%}
-.sp-match,.sp-call{top:calc(100% + .08em);width:21%;right:-8.5%}
-.sp-pair,.sp-chat,.sp-writer,.sp-classmates{bottom:-.72em}
-.sp-book,.sp-path{bottom:-.63em}
+.sp-network .sp-match{width:26%;right:-20%;bottom:-7%}
+.sp-classmates,.sp-chat,.sp-writer,.sp-book,.sp-path,.sp-pen{bottom:-.82em}
 .sp-saying{width:65%;margin:8% auto 9%;position:relative;isolation:isolate;padding:6.5% 4.2% 6.5% 10%}
 .sp-saying .sp-copy{white-space:pre-line;text-align:center;width:100%;line-height:1.52}
 .spring-paper .sp-quote{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .sp-meet{position:absolute;width:27%;bottom:-7%;left:-5%}
-.sp-network{position:relative;margin:4% auto 6%;width:56%}
+.sp-network{position:relative;margin:4% auto 6%;width:70.4%}
 .sp-network img{width:100%}
 .sp-thumb{
  position:absolute;inset:0;visibility:hidden;pointer-events:none;
  background-size:100% 100%;transform-origin:var(--center);
- clip-path:ellipse(4.65% 7.05% at var(--center))
+ clip-path:ellipse(2.63% 5.22% at var(--center))
 }
 @media(max-width:480px){
  .sp-saying{width:81%;padding-left:14%}
- .sp-network{width:63%}
+ .sp-network{width:78%;margin-bottom:10%}
+ .sp-network .sp-match{right:-12%}
 }
 .large .sp-saying{width:87%;padding-left:17%}
 @media(prefers-reduced-motion:no-preference){

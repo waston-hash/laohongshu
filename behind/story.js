@@ -5,13 +5,13 @@ function behindStory(chapter){
  const shell=el('div','walk-shell'),paper=el('section','behind-paper');
  shell.append(paper);
  paper.setAttribute('aria-label',chapter.title);
- const sizes={"title":[896,186],"camera":[93,110],"screens":[101,77],"edit":[665,368],"phone":[622,354],"landscape":[77,53],"compare":[120,82],"review":[609,285],"dress":[71,100],"prints":[108,92],"portrait":[597,427],"talk":[624,339],"listen":[104,52],"tablet":[145,84],"note":[786,211],"hands":[230,121],"care":[133,93],"media":[92,91],"question":[58,84],"contract":[670,380],"desk":[302,148]};
+ const sizes={"title":[1080,388],"camera":[93,110],"edit":[661,387],"prints":[108,92],"portrait":[551,421],"listen":[116,58],"tablet":[145,84],"hands":[590,175],"question":[57,86],"media":[92,91],"desk":[294,143],"contract":[695,396],"review":[651,308],"talk":[647,352],"phone":[622,354]};
  function picture(key,alt=''){
   const img=el('img','b-'+key);
   [img.width,img.height]=sizes[key];
   img.alt=alt;
   if(key!=='title')img.loading='lazy';
-  img.src='behind/'+key+'.webp';
+  img.src=key==='phone'?'behind/phone.webp':'behind/plates/'+key+'.webp';
   return img;
  }
  function paragraph(id,...emphasis){
@@ -39,9 +39,7 @@ function behindStory(chapter){
  }
  const title=el('h2');
  title.append(picture('title',chapter.title));paper.append(title);
- edge(paragraph(75,'未必是整条视频唯一的创作者'),'camera',true);
- paragraph(76);
-
+ paragraph(75,'家人的支持','技术的门槛');
  const sequence=el('figure','b-scene b-reveal');
  const frames=el('div','b-frames');
  const slides=[picture('edit','拍摄王阿姨的训练，剪辑后上传视频'),picture('phone','手机里的训练画面和剪辑片段')];
@@ -51,30 +49,26 @@ function behindStory(chapter){
  };
  slides.forEach(img=>img.addEventListener('load',ready,{once:true}));
  frames.append(...slides);
- sequence.append(frames);edge(sequence,'screens');paper.append(sequence);
+ sequence.append(frames);paper.append(sequence);
  ready();
- edge(paragraph(77),'landscape');
- paragraph(78,'亦师亦友');
- const review=scene('review','王阿姨和儿子在电脑前一起看训练视频');
- edge(review,'compare',true);edge(review,'dress');
- paragraph(79,'女儿的镜头');
- paragraph(80);
-
- const portrait=scene('portrait','女儿举起手机，为穿黑色长裙的红姐拍照');
- edge(portrait,'prints',true);
- paragraph(81,'子女往往是最适合求助的人','进入网络世界的引路人');
- edge(scene('talk','两代人坐在桌边商量创作分工'),'listen');
- paragraph(82,'影响作品的内容','分工','自己的判断');
- paragraph(83);
- const note=el('div','b-message b-reveal');
- paper.append(note);
- note.append(picture('note'),paragraph(84),picture('hands'));
- edge(note,'tablet',true);
- edge(paragraph(85,'新的交集','情感支持或经济回报'),'care',true);
- edge(paragraph(86,'约束','谨慎','合同','更新步伐'),'media');
- edge(paragraph(87,'不再完全由创作者决定','自主空间'),'question',true);
+ edge(paragraph(76,'“他发他的，我发我的，没有什么分歧。”'),'camera',true);
+ paragraph(77,'主题不够明确','聚焦');
+ scene('review','王阿姨和儿子在电脑前一起看训练视频');
+ edge(paragraph(78,'自然','亦师亦友'),'prints');
+ paragraph(79,'漂亮、自信、愿意尝试新事物的一面');
+ scene('portrait','女儿举起手机，为穿黑色长裙的红姐拍照');
+ edge(paragraph(80,'超过半数','触网的引路人'),'listen',true);
+ paragraph(81,'介入内容','代际互动模式');
+ scene('talk','两代人坐在桌边商量创作分工');
+ paragraph(82,'感兴趣','距离');
+ scene('hands','两代人透过屏幕分享照片和视频');
+ paragraph(83,'家庭之外');
+ edge(paragraph(84,'绑住'),'tablet',true);
+ edge(paragraph(85,'按时交付的工作'),'question');
  scene('contract','创作者面对合同、日程和视频更新计划');
- paragraph(88,'现实门槛','奢侈的事');
+ paragraph(86,'也需要一定的现实条件');
+ edge(paragraph(87,'反复摸索和坚持下去的底气'),'media');
+ paragraph(88,'自由支配的时间');
  paper.append(picture('desk'));
  return shell;
 }

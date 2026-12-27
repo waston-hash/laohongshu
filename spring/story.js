@@ -4,13 +4,13 @@ function springStory(chapter){
  const shell=el('div','walk-shell'),paper=el('section','spring-paper');
  shell.append(paper);
  paper.setAttribute('aria-label',chapter.title);
- const sizes={"title":[900,166],"like":[112,80],"online":[748,371],"match":[198,62],"writer":[134,94],"friends":[115,98],"circle":[578,381],"classmates":[90,77],"call":[191,70],"quote":[697,280],"meet":[183,178],"talk":[127,76],"pair":[127,65],"book":[130,91],"reader":[600,639],"path":[148,105],"chat":[96,74],"phone":[669,461],"community":[1115,689]};
+ const sizes={"title":[1080,390],"match":[198,62],"online":[760,383],"writer":[134,94],"quote":[696,282],"meet":[181,180],"classmates":[89,77],"book":[127,76],"reader":[611,652],"pen":[111,57],"path":[148,105],"chat":[94,81],"phone":[665,462],"community":[1093,699]};
  function art(key,alt=''){
   const img=el('img','sp-'+key);
   [img.width,img.height]=sizes[key];
   img.alt=alt;
   if(key!=='title'&&key!=='online')img.loading='lazy';
-  img.src='spring/'+key+'.webp';
+  img.src='spring/plates/'+key+'.webp';
   return img;
  }
  function copy(id,...phrases){
@@ -39,42 +39,40 @@ function springStory(chapter){
  }
  const title=el('h2');
  title.append(art('title',chapter.title));paper.append(title);
- edge(copy(112,'相识的机会','新的连接'),'like');
- scene('online','爱好园艺的老人通过短视频分享种花的经验');
- edge(copy(113,'姐，你也来一次，我们碰个面。'),'match');
- edge(copy(114,'深入','朋友'),'writer','left');
- edge(copy(115),'friends');
- paper.append(springCircle(art('circle','三位老朋友隔着屏幕互相点赞、留言')));
- edge(copy(116,'短视频平台','同学、战友','和朋友互相点赞、评论'),'classmates','left');
- edge(copy(117,'新朋友','重新搭话'),'call');
- copy(118);
+ copy(112,'相识的机会','新的认识');
+ springCircle(art('online','四位花友在视频里交流种花经验，互相点赞'));
+ copy(113,'线下见面');
+ edge(copy(114,'知交'),'writer','left');
+ copy(115,'专程');
  const quote=el('blockquote','sp-saying sp-reveal');
- quote.append(art('quote'),copy(119),art('meet','坨姐和专程赶来见她的观众'));
+ quote.append(art('quote'),copy(116),art('meet','坨姐和专程赶来见她的观众'));
  paper.append(quote);
- edge(copy(120,'社会再嵌入'),'talk');
- edge(copy(121,'生活圈子','交往需求','重新建立社会联系','回应与陪伴'),'pair','left');
- edge(copy(122,'被需要','有价值','重要原因','表达的乐趣','认同感和归属感'),'book');
+ edge(copy(117,'短视频平台','认识新朋友','重新熟络起来'),'classmates','left');
+ edge(copy(118,'社会再嵌入','需求不会消失','回应与陪伴'),'book');
+ copy(119,'动机','表达的乐趣','认同感和归属感');
  scene('reader','坐在扶手椅里的老人微笑着看手机，身旁环绕着书本、绿植和留言');
- edge(copy(123,'走出孤独','柴米油盐','家庭琐事','诗和远方'),'path');
- edge(copy(124,'强化','新的困扰'),'chat','left');
- copy(125,'有起有伏','重新排布生活');
- scene('phone','手机屏幕上有视频、数据和评论，屏幕外是一条通向日常生活的小路');
- copy(126,'现实条件','设备适老化和权益维护');
+ edge(copy(120,'成就感','新的负担'),'chat','left');
+ copy(121,'重新排布生活的入口');
+ scene('phone','手机里的视频、数据与评论，连接着屏幕外的生活');
+ edge(copy(122,'现实条件的支撑','设备适老化和权益维护'),'path');
+ edge(copy(123),'pen','left');
+ copy(124);
  scene('community','社区里，年轻人和老人一起学习用手机拍摄视频');
  return shell;
-}
 
-// Centers in the original 578 × 381 artwork, clockwise from the top.
-function springCircle(image){
- const figure=el('figure','sp-network sp-reveal');
- figure.append(image);
- [[178,85],[334,241],[27,243]].forEach(([x,y],i)=>{
-  const thumb=el('span','sp-thumb');
-  thumb.style.backgroundImage='url("'+image.getAttribute('src')+'")';
-  thumb.style.setProperty('--center',100*x/image.width+'% '+100*y/image.height+'%');
-  thumb.style.animationDelay=(650+i*530)+'ms';
-  thumb.setAttribute('aria-hidden','true');
-  figure.append(thumb);
- });
- return figure;
+ // Centers of the three thumbs in the 760 × 383 gardening illustration.
+ function springCircle(image){
+  const figure=el('figure','sp-network sp-reveal');
+  figure.append(image);
+  edge(figure,'match');
+  [[313,124],[514,207],[451,322]].forEach(([x,y],i)=>{
+   const thumb=el('span','sp-thumb');
+   thumb.style.backgroundImage='url("'+image.getAttribute('src')+'")';
+   thumb.style.setProperty('--center',100*x/sizes.online[0]+'% '+100*y/sizes.online[1]+'%');
+   thumb.style.animationDelay=(650+i*530)+'ms';
+   thumb.setAttribute('aria-hidden','true');
+   figure.append(thumb);
+  });
+  paper.append(figure);
+ }
 }
