@@ -17,6 +17,17 @@ body.large{--font:clamp(22px,1.65vw,26px)}
 @keyframes breathe{from{transform:scale(1.045)}to{transform:scale(1)}}
 .leaf .copy h2{overflow-wrap:anywhere;text-wrap:balance}
 .leaf .copy p{font-size:clamp(15px,2.3vh,18px);line-height:1.7}
+/* 长卷正文。首章多一层分组，框内引语、卡片和图表保留各自的排版。 */
+.walk-shell{--prose-size:clamp(17px,4.2vw,24px)}
+.large .walk-shell{--prose-size:clamp(21px,5.2vw,29px)}
+:is(.walk-shell>section,.scroll-paper>div)>p:is([data-copy],[data-line]):not(.final-note){
+ font-size:var(--prose-size);line-height:1.72;
+ -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+:is(.walk-shell>section,.scroll-paper>div)>p:is([data-copy],[data-line]):not(.final-note)>strong{
+ font-weight:900;-webkit-text-stroke:.02em currentColor
+}
+
 .text{width:100%;min-width:0;overflow-wrap:anywhere}
 .text h2{line-height:1.25;margin:20px 0 1em;font-size:clamp(32px,3.45vw,57px);letter-spacing:-.025em;text-wrap:balance}
 .passage{font-size:var(--font);line-height:1.96;color:#392f25;text-align:justify;margin:1.32em 0;white-space:pre-line}

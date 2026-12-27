@@ -10,7 +10,7 @@
 .sc-paper p{width:83.4%;margin:auto;position:relative;text-align:justify;text-align-last:left;line-break:strict;text-wrap:pretty;overflow-wrap:anywhere}
 .sc-paper p+p{margin-top:1.15em}
 .sc-paper p strong{font-weight:inherit;color:#a33d1d}
-.sc-paper .sc-scale strong{font-size:1.15em;white-space:nowrap;line-height:1}
+.sc-paper .sc-scale strong{white-space:nowrap}
 .sc-paper .sc-edge{position:absolute;bottom:-.3em;width:9%}
 .sc-paper .sc-right{right:-9.7%}
 .sc-paper .sc-left{left:-9.7%}
