@@ -1,4 +1,4 @@
-/* Power — a flowing manuscript with individually positioned PSD scenes. */
+/* 王阿姨 — a flowing manuscript with individually positioned PSD scenes. */
 .w-paper{
  --denim:#355981;--brick:#a54231;position:relative;isolation:isolate;overflow:hidden;
  color:#231f1d;background:var(--paper);font:600 clamp(17px,4.2vw,24px)/1.72 var(--serif)
@@ -15,8 +15,8 @@
 .w-edge .w-tripod{width:17%}
 .w-edge .w-talk,.w-edge .w-house{width:11%}
 .w-edge .w-muscle,.w-edge .w-chat{width:7.5%}
-.w-kitchen{position:relative;width:100%;margin:4% 0 7%}
-.w-kitchen .w-loaf{position:absolute;right:1%;top:-28%;width:11%}
+.w-kitchen{position:relative;width:100%;margin:4% 0 9%}
+.w-kitchen .w-loaf{position:absolute;right:5%;top:73%;width:16.65%}
 .w-bakery{
  container-type:inline-size;position:relative;display:flex;gap:0;justify-content:space-between;
  margin:0 auto;width:90%;aspect-ratio:9/2.8;color:white;text-align:left;
@@ -41,17 +41,14 @@
 .w-card{margin:5% auto;width:76%}
 .w-card>img:first-child,.w-speech img{position:absolute;inset:0;height:100%}
 .w-card p{font-family:var(--kai);text-align:center;width:100%;line-height:1.5;white-space:pre-line}
-.w-frame-rank{aspect-ratio:609/306;width:72%;margin-bottom:1%}
-.w-frame-rank p{font-size:min(4.18vw,24px);padding:10% 4% 13% 2%}
-.w-card .w-record{position:absolute;width:24%;right:-10%;bottom:-1%}
+.w-frame-rank{aspect-ratio:749/244;width:75%;margin-bottom:4%}
+.w-frame-rank p{font-size:min(3.82vw,23px);padding:5% 5% 7%;text-wrap:balance}
+.w-card .w-record{position:absolute;width:21%;left:-10%;bottom:-6%}
 .w-frame-strength{aspect-ratio:778/233;margin-top:0}
-.w-frame-strength p{font-size:1.25em;padding:4% 7%}
-.w-frame-finish{width:63%;aspect-ratio:617/320;margin:5% auto 12%}
-.w-frame-finish p{font-size:min(1.08em,5.1vw);padding:9% 2% 11%}
-.w-card .w-shoe{position:absolute;bottom:-6%;right:-6%;width:40%}
+.w-frame-strength p{font-size:min(5.5vw,28px);padding:4% 7% 4% 10%;white-space:nowrap}
 .w-flip{position:relative;margin:4% auto 7%}
-.w-flip .w-log,.w-flip .w-play{width:8%;position:absolute;left:1%;top:1%}
-.w-flip .w-play{width:6%;top:76%}
+.w-flip .w-play{width:8%;position:absolute;left:1%;top:1%}
+.w-flip .w-play{width:6%;top:87%}
 .w-stage,.w-flow{position:relative;width:100%;display:block}
 .w-stage img,.w-flow>img{position:absolute}
 .w-stage:focus-visible{outline-offset:-4px}
@@ -61,18 +58,17 @@
 .w-flip figcaption span{display:flex;gap:.38em}
 .w-flip figcaption i{width:.42em;height:.42em;border-radius:50%;background:#c2cdd2}
 .w-flip figcaption i.active{background:var(--brick);transform:scale(1.22)}
-.w-flow{aspect-ratio:1080/1840}
+.w-flow{aspect-ratio:1080/1990}
 .w-flow .w-river{z-index:-1;mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
-.w-watch{position:absolute;left:69%;top:28%;width:26.5%;height:24%;color:var(--denim)}
+.w-watch{position:absolute;left:68.43%;top:25.78%;width:26.67%;height:23.97%;color:var(--denim)}
 .w-watch span{position:absolute;right:-5%;top:100%;padding:.35em .8em;border-radius:1em;background:var(--paper);box-shadow:0 2px 7px #34495e24;white-space:nowrap;font:600 clamp(12px,3.35vw,16px)/1.3 var(--sans)}
 .w-convo{display:flex;align-items:center;justify-content:center;gap:2%;margin:5% 0}
 .w-convo .w-fan{width:34%}
 .w-convo .w-fans{width:24%;order:-1}
 .w-speech{width:52%;aspect-ratio:2.25}
 .w-speech span{position:relative;white-space:pre-line;text-align:center;font:600 clamp(13px,3.72vw,22px)/1.45 var(--kai);padding:10% 1%}
-.large .w-frame-rank,.large .w-frame-finish{width:84%}
-.large .w-frame-finish p{font-size:min(1.08em,6.7vw)}
-.large .w-frame-rank p{font-size:min(5.1vw,29px);padding:12% 3% 15%}
+.large .w-frame-rank{width:84%}
+.large .w-frame-rank p{font-size:min(4.52vw,28px);padding:6% 5% 9%}
 .large .w-speech{width:62%}
 .large .w-speech span{font-size:clamp(16px,4.4vw,26px)}
 @media(prefers-reduced-motion:no-preference){

@@ -18,20 +18,17 @@
 .h-ends,.h-left,.h-right{display:flex;align-items:center;margin:.2em 1%;justify-content:space-between}
 .h-right{justify-content:flex-end}
 :is(.h-ends,.h-left,.h-right) img{width:8.5%}
-.h-ends .h-generations,.h-right .h-pics{width:14%}
-.h-right .h-print,.h-right .h-chat,.h-left .h-family{width:11%}
+.h-right .h-generations{width:14%}
+.h-right .h-print,.h-right .h-chat{width:11%}
 .h-card{position:relative;display:grid;place-items:center;margin:4% auto;width:82%;z-index:1;pointer-events:none}
 .h-card img{position:absolute;inset:0;height:100%}
 .h-card p{width:100%;text-align:center;line-height:1.5;font-size:1.1em}
-.frame-birth{aspect-ratio:816/356}
+.frame-birth{aspect-ratio:800/361}
 .frame-birth p{padding:4% 8% 1% 4%}
-.frame-ribbon{aspect-ratio:853/350;margin-top:-6%;margin-bottom:1%}
+.frame-ribbon{aspect-ratio:849/347;margin-top:-6%;margin-bottom:1%}
 .frame-ribbon p{padding-right:4%}
-.frame-bloom{aspect-ratio:810/393;margin-top:0}
-.frame-bloom p{font-size:min(4.4vw,25px);padding-right:3%}
-.large .frame-bloom p{font-size:1em;padding:0 17%;text-wrap:balance}
 .h-camera{margin-top:-21%}
-.h-shutter{position:absolute;left:70.8%;top:32.9%;transform:translate(-50%,-50%);width:11%;height:8%;min-width:44px}
+.h-shutter{position:absolute;left:70.8%;top:33.35%;transform:translate(-50%,-50%);width:11%;height:8%;min-width:44px}
 .h-shutter::before{content:'';position:absolute;inset:0;border:2px solid #fff9eb;border-radius:8px;box-shadow:0 1px 5px #59421e55}
 .h-shutter span{position:absolute;bottom:110%;border-radius:30px;padding:.35em .85em;background:#fff9ebf5;color:#4b582a;box-shadow:0 2px 8px #7f562322;white-space:nowrap;font:600 clamp(13px,3.6vw,18px)/1.4 var(--sans)}
 .h-album{width:min(92vw,430px);padding:0 14px 4px;color:#465433}
@@ -40,17 +37,16 @@
 .h-album figcaption{margin-top:4px}
 .h-album figcaption button{min-width:44px}
 .h-conversation{margin:-20% auto 2%}
-.h-conversation .h-mirror{width:6%;left:2%;top:12%}
-.h-conversation .h-silver{width:18.9%;left:8.15%;top:52.22%}
-.h-conversation .h-sad{width:26%;left:3%;bottom:4%}
+.h-conversation .h-silver{width:18.9%;left:42.04%;top:62.59%}
+.h-conversation .h-sad{width:26%;left:3%;bottom:5.3%}
 .h-band{margin:5% 0}
 .h-together{aspect-ratio:1080/736;margin:5% 0 2%}
-.h-together .h-mother{width:24.3%;left:27%;top:0}
-.h-together .h-girl{width:24.6%;left:46%;top:1%}
+.h-together .h-mother{width:24%;left:28.15%;top:1.8%}
+.h-together .h-girl{width:24.55%;left:46.11%;top:3.26%}
 
 /* Place captions beside the five illustrations in clockwise reading order. */
 .h-ring{aspect-ratio:1080/634;margin:2% auto 4%}
-.h-ring .h-how{position:absolute;left:14.9%;top:0;width:67.4%}
+.h-ring .h-how{position:absolute;left:14.91%;top:0;width:67.41%}
 .h-ring span{position:absolute;line-height:1.5;color:#556336;font-size:clamp(15px,4vw,24px);white-space:nowrap}
 .h-ring span:nth-of-type(1){left:57%;top:8%;--delay:0s}
 .h-ring span:nth-of-type(2){left:85%;top:41%;--delay:.62s}
@@ -60,7 +56,7 @@
 .h-ring span:after{content:'';display:block;width:2em;height:2px;background:#94a477;transform-origin:left;transform:scaleX(0)}
 .h-shutter span{left:50%;transform:translateX(-50%);border:1px solid #b1a07155}
 .h-focus,.h-camera:after{position:absolute;opacity:0;pointer-events:none}
-.h-focus{left:12%;top:22%;width:23%;height:13%;color:#fffde6;filter:drop-shadow(0 1px 2px #76502c70);
+.h-focus{left:14%;top:23%;width:20%;height:12%;color:#fffde6;filter:drop-shadow(0 1px 2px #76502c70);
  background:linear-gradient(currentColor,currentColor) top left,linear-gradient(currentColor,currentColor) top right,
   linear-gradient(currentColor,currentColor) bottom left,linear-gradient(currentColor,currentColor) bottom right;
  background-repeat:no-repeat;background-size:23% 2px}

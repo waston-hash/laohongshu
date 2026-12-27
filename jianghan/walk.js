@@ -9,18 +9,18 @@ function streetCover(){
 // Blank lines separate the manuscript blocks interleaved with illustrations.
 function streetStory(p){
  const shell=el('div','walk-shell');
- const photos={hi:'第一次面对镜头',dress:'夏天的半袖旗袍',sew:'自己动手改衣服',rig:'整理直播设备'};
+ const photos={hi:'第一次面对镜头',dress:'夏天的半袖旗袍',rig:'整理直播设备'};
  const words=[['Hot dry noodles','热干面'],['Lotus root soup','藕汤'],['Yellow Crane Tower','黄鹤楼'],['East Lake','东湖']];
- const sizes={"branch":[223,147],"cloud":[205,53],"down":[124,67],"dress":[172,198],"edit":[133,103],"flower":[116,104],"food":[1080,1540],"gym":[125,83],"hello":[584,318],"hi":[170,198],"line":[279,15],"live":[1080,1490],"mast":[935,254],"phone":[282,383],"quill":[164,104],"rig":[196,210],"sew":[186,204],"street":[1080,980],"study":[1080,1562],"tour":[1080,2656],"tower":[135,128],"walker":[102,244],"wave":[121,286]};
+ const sizes={"mast":[1080,384],"hello":[640,332],"wave":[139,366],"quill":[163,104],"line":[279,15],"phone":[283,384],"dress":[172,198],"hi":[170,198],"branch":[223,206],"cloud":[205,53],"tag":[645,279],"rig":[196,210],"walker":[106,279],"down":[124,68],"gym":[123,89],"return":[106,279],"memo":[773,367],"final":[904,356],"tower":[161,129],"street":[1080,980],"live":[1080,1490],"food":[1080,1540],"study":[1080,1562],"tour":[1080,2656]};
  const compact=matchMedia('(max-width:600px)').matches;
- const source=name=>compact&&['street','food','tour','study','live'].includes(name)?'fast/':'jianghan/v5/';
- const art=(name,alt='',eager=false)=>`<img width="${sizes[name][0]}" height="${sizes[name][1]}" class="art-${name}" src="${source(name)}${name}.webp?v=${["live","food","study","tour","sew","dress","hi","rig"].includes(name)?'tuo7':'tuo6'}" alt="${alt}" ${eager?'':'loading="lazy" fetchpriority="low"'} decoding="async">`;
+ const source=name=>'jianghan/plates/'+name+(compact&&['street','food','tour','study','live'].includes(name)?'-sm':'')+'.webp';
+ const art=(name,alt='',eager=false)=>`<img width="${sizes[name][0]}" height="${sizes[name][1]}" class="art-${name==='return'?'walker':name}" src="${source(name)}" alt="${alt}" ${eager?'':'loading="lazy" fetchpriority="low"'} decoding="async">`;
  const photo=name=>`<button class="snapshot snap-${name}" aria-label="放大插画 · ${photos[name]}">${art(name,photos[name])}</button>`;
  const movie=(id,title)=>`<button class="play-walk" data-film="${id}"><span aria-hidden="true">▶</span>${title}</button>`;
  shell.innerHTML=`
   <section class="scroll-paper" aria-label="坨姐 · 街头直播">
    <div id="arrive" class="walk-title">
-    <h2>${art('mast','Wuhan city girl',true)}</h2>
+    <h2>${art('mast',p.title,true)}</h2>
     <div class="hello">${art('hello','Welcome to Wuhan！',true)}</div>
    </div>
    <div class="opening"><p data-copy="3"></p><p data-copy="3.1"></p></div>
@@ -51,36 +51,36 @@ function streetStory(p){
     <p data-copy="8"></p>
     <div class="keepsake">${photo('dress')+art('branch')}</div>
     <p data-copy="9"></p>
-    <div class="equipment">${photo('sew')+photo('rig')}<p class="tag" data-copy="10"></p></div>
+    <div class="equipment">${photo('rig')}<p class="tag" data-copy="10"></p></div>
    </div>
    <div id="team" class="team">
-    ${art('edit')}<p data-copy="11"></p>${art('down')}
-    <p data-copy="12"></p>${art('gym')}
+    <p data-copy="11"></p>${art('down')}
+    <p data-copy="12"></p><p data-copy="12.1"></p>${art('gym')}
    </div>
    <div id="english" class="english">
     <p data-copy="13"></p>
     <div class="lesson">
-     ${art('study','坨姐拿着笔记本，指着墙上的四张英文便签')}
+     ${art('study','坨姐手捧笔记本，向墙上的四张英文便签伸出手')}
      <div class="notes" role="group" aria-label="点便签看中文">
       ${words.map(([en,cn])=>`<button aria-label="${en}，${cn}" aria-pressed="false"><span>${cn}</span></button>`).join('')}
      </div>
      <small>点便签看中文</small>
      <div class="notepaper"><p data-copy="13.1"></p></div>
     </div>
-    <div class="tour">${art('tour','坨姐在江汉路向两位外国游客介绍武汉')+art('walker')}</div>
+    <div class="tour">${art('tour','坨姐在江汉路向两位外国游客介绍武汉')+art('return')}</div>
     <p data-copy="13.2"></p>
     ${art('tower')}
     ${movie(2,'看坨姐在江汉关大楼下直播')}
    </div>
    <div id="wish" class="wish">
-    <p data-copy="14"></p>${art('flower')}
+    <p data-copy="14"></p>
     <p class="final-note" data-copy="14.1"></p>
    </div>
   </section>
   <dialog class="movie" aria-label="坨姐的街头直播">
    <div class="dialogTop"><b></b><button class="dismiss">关闭 ×</button></div>
   </dialog>`;
- const highlights=["“Wuhan city girl”","用网络将武汉传播至大江南北","“我非要试一回，看看直播是什么样子的。”","文旅主播","适应能力蛮强","“自己喜欢的东西”","每天的日常","用英语向他们介绍武汉","“你敢说你就会记住，你不敢跟别人交流你就不会。”","“舍才能得，如果只想着赚钱，反而会失去人心。”","纯粹"];
+ const highlights=["“Wuhan City Girl”","色彩鲜艳的礼服","鸵鸟毛","“我非要试一回，看看直播是什么样子的。”","文旅主播","近两年","适应能力蛮强","“自己喜欢的东西”","自己完成","用英语向他们介绍武汉","“你敢说你就会记住，你不敢跟别人交流你就不会。”","“舍才能得，如果只想着赚钱，反而会失去人心。”"];
  shell.querySelectorAll('[data-copy]').forEach(node=>{
   const [line,group=0]=node.dataset.copy.split('.');
   const copy=p.body[line].split('\n\n')[group];

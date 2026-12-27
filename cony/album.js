@@ -3,14 +3,14 @@
 function conyStory(person){
  const shell=el('div','walk-shell');
  const paper=el('section','cony-paper');
- paper.setAttribute('aria-label','Cony姐姐 · 退休写作');
+ paper.setAttribute('aria-label','Cony姐姐 · '+person.title);
  const art=(name,alt='')=>{
   const img=el('img',name==='book'?'c-binding':'c-'+name);
   img.alt=alt;
   img.decoding='async';
   if(name!=='title')img.loading='lazy';
   const small=(name==='camera'||name==='talk')&&matchMedia('(max-width:600px)').matches;
-  img.src='cony/'+name+(small?'-sm':'')+'.webp';
+  img.src='cony/plates/'+name+(small?'-sm':'')+'.webp';
   return img;
  };
  function group(cls,...items){
@@ -36,11 +36,11 @@ function conyStory(person){
   group('c-quote cony-reveal '+cls,...items,q);
  }
  const mast=el('h2');
- mast.append(art('title','真实 真诚'));
+ mast.append(art('title',person.title));
  paper.append(mast);
  line(57,'流量密码');
  line(58,'自己想到的东西');
- quote(59,6,'c-opener',art('novel'),art('phone'));
+ quote(59,7,'c-opener',art('novel'),art('phone'));
  group('c-steel',art('plant'));
  line(60,'自己的生活');
  const photos=group('c-photos cony-reveal');
@@ -53,23 +53,26 @@ function conyStory(person){
  line(61,'“我的想法就还是要练我的笔。”');
  line(62,'“网感”');
  group('c-desk',art('books'),art('think'));
- line(63,'“因为我清楚我想要什么”');
+ line(63,'“因为我清楚我想要什么。”');
  line(64,'“真实、真诚。”');
  const spread=group('c-spread');
- spread.append(art('pen'),art('hello'),conyPages(art));
+ spread.append(art('hello'),conyPages(art));
  group('c-writing',art('pencil'));
  line(65,'写作不能只有输出，还得不断从生活中获得新的感受。');
- group('c-filming',art('camera','丈夫举起手机，为坐在书桌旁的 Cony 姐姐拍摄'),art('clock'),art('family'));
+ group('c-filming',art('camera','丈夫举起手机，为坐在书桌旁的 Cony 姐姐拍摄'),art('clock'));
+ line(66,'助手');
+ group('c-helper',art('family'));
  line(67,'他们是配角，我是主角。');
  group('c-reply',art('chat'));
- line(68,'与评论区和谐共处');
+ line(68,'没必要为了每一种声音解释自己。');
  const voices=group('c-voices cony-reveal',art('talk','Cony 姐姐站在对话气泡中，手持纸笔'),art('people'),art('mobile'));
  addVoices(voices,person.body);
  line(69,'“我不想被捆绑，我就是想做一个自由人。”');
  line(70,'“主要是对得起自己良心。”');
- group('c-gift',art('bow'));
+ line(74,'难以拿捏');
  quote(71,7,'c-alone');
- line(72,'网络为她搭起了新的桥梁，却没有取代原本的生活。');
+ line(72,'新的桥梁');
+ line(73,'新的见闻');
  group('c-suitcase',art('trip'));
  const notes=el('section','c-notes');
  notes.setAttribute('aria-label','Cony 姐姐的笔记照片');

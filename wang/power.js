@@ -1,14 +1,14 @@
 'use strict';
 
 // The artwork uses the PSD's own coordinates. Text flows between scenes.
-const wangLayers={"bread":[55,524,277,280],"loaf":[952,468,123,92],"rank":[220,1130,609,306],"record":[768,1280,169,159],"muscle":[-11,1442,89,91],"rack":[959,1844,116,91],"log":[1,2334,93,89],"gym":[117,2407,807,530],"dead":[254,2394,504,485],"bench":[218,2470,583,424],"squat":[250,2532,505,352],"play":[4,2969,64,83],"tripod":[889,3226,191,115],"cap":[-7,3502,111,73],"laptop":[977,3769,107,101],"wall":[170,3868,745,492],"produce":[213,3906,653,442],"share":[197,3868,712,472],"shoot":[259,3963,522,377],"wash":[977,4635,93,88],"house":[-28,5043,151,89],"chat":[998,5410,78,98],"strength":[145,5519,778,233],"bar":[-11,6182,119,72],"walk":[964,6392,108,112],"send":[31,6589,434,462],"one":[488,6881,236,133],"two":[289,7284,397,130],"three":[352,7813,211,132],"post":[755,6947,270,470],"view":[5,7450,525,295],"train":[639,7683,394,543],"talk":[3,8299,128,97],"fan":[695,8757,397,255],"bubble":[169,8766,507,228],"fans":[41,9363,245,224],"again":[291,9395,498,214],"seed":[968,9956,100,120],"finish":[237,10267,617,320],"shoe":[623,10501,267,99],"title":[0,0,1080,340],"river":[0,6170,1080,2950]};
+const wangLayers={"title":[0,0,1080,375],"loaf":[831,754,180,99],"chat":[951,6025,78,98],"bar":[19,6796,108,65],"walk":[947,7155,108,112],"send":[27,7287,467,487],"one":[488,7587,236,133],"two":[289,7991,397,129],"three":[352,8513,211,132],"post":[739,7639,288,477],"view":[14,8135,509,336],"train":[655,8397,385,559],"talk":[3,9029,127,97],"seed":[986,10781,86,104],"fans":[26,10222,261,241],"again":[294,10266,490,213],"strength":[155,6119,770,232],"wall":[170,4050,745,492],"produce":[208,4088,659,439],"share":[193,4061,697,466],"shoot":[270,4145,533,369],"gym":[150,2515,830,527],"dead":[311,2499,477,494],"bench":[262,2559,582,430],"squat":[294,2629,496,362],"tripod":[890,3361,190,115],"play":[4,3658,64,83],"muscle":[1000,1552,80,91],"rank":[172,1241,742,244],"record":[91,1344,169,159],"bread":[55,579,277,280],"fan":[704,9644,351,237],"bubble":[179,9640,496,223],"wash":[977,4817,93,88],"house":[0,5224,139,84],"river":[0,7126,1080,1990]};
 function wangArt(key,alt=''){
  const img=el('img','w-'+key);
  const [, ,w,h]=wangLayers[key];
  img.width=w;img.height=h;img.alt=alt;
  img.decoding='async';
  if(key!=='title')img.loading='lazy';
- img.src='wang/'+key+'.webp';
+ img.src='wang/plates/'+key+'.webp';
  return img;
 }
 function wangPlace(parent,key,y0,height,alt=''){
@@ -81,7 +81,7 @@ function wangBakery(){
 function wangFlip(training){
  const frames=training?[['squat','深蹲'],['bench','卧推'],['dead','硬拉']]:
   [['share','家庭群分享'],['shoot','王阿姨自己拍摄'],['produce','一家人协作']];
- const y=training?2340:3820,h=training?620:580;
+ const y=training?2456:3996,h=training?620:580;
  const wrap=el('figure','w-flip wang-reveal'),stage=el('button','w-stage');
  stage.style.aspectRatio='1080 / '+h;
  const group=training?'力量举三项':'家庭作坊';
@@ -112,10 +112,10 @@ function wangFlip(training){
 }
 function wangFlow(){
  const scene=el('div','w-flow');
- wangPlace(scene,'river',6440,1840);
- const steps=[['send','王阿姨在镜头前硬拉'],['one'],['post','训练视频发到手机上'],['two'],['view','母女一起观看训练视频'],['three'],['train','两位女士一起练习哑铃']];
+ wangPlace(scene,'river',7126,1990);
+ const steps=[['send','王阿姨在镜头前硬拉'],['one'],['post','训练视频发到手机上'],['two'],['view','母女一起观看训练视频'],['three'],['train','两位女士一起锻炼']];
  steps.forEach(([key,alt])=>{
-  const img=wangPlace(scene,key,6440,1840,alt);
+  const img=wangPlace(scene,key,7126,1990,alt);
   img.classList.add('wang-reveal');
  });
  const phone=el('button','w-watch');
@@ -127,7 +127,7 @@ function wangFlow(){
 
 function wangStory(person){
  const shell=el('div','walk-shell'),paper=el('section','w-paper');
- paper.setAttribute('aria-label','王阿姨 · Power');
+ paper.setAttribute('aria-label','王阿姨 · '+person.title);
  shell.append(paper);
  function group(cls,...items){
   const div=el('div',cls);
@@ -165,24 +165,22 @@ function wangStory(person){
  group('w-kitchen wang-reveal',wangArt('loaf'),wangBakery());
  paragraph(20);
  card('rank',paragraph(20,1),'record');
- decor('muscle');
+ decor('muscle',true);
  paragraph(21,0,'中国最强老太太');
- paragraph(22,0,'儿子的带动');
- decor('rack',true);
- paragraph(23,0,'陆续参加了多场比赛，训练也逐渐成了日常');
- const gym=wangFlip(true);gym.append(wangArt('log'),wangArt('play'));paper.append(gym);
- paragraph(24,0,'家庭群','分享给更多人');
+ paragraph(22,0,'试试看的心态');
+ paragraph(23,0,'CPA','此后她陆续参赛，训练也成了日常');
+ const gym=wangFlip(true);gym.append(wangArt('play'));paper.append(gym);
+ paragraph(24,0,'训练过程');
  decor('tripod',true);
- paragraph(25,0,'和谐的家庭作坊');
- decor('cap');
- paragraph(25,1,'一家人的训练日常，就这样登上了互联网');
- decor('laptop',true);
+ paragraph(25);
+ paragraph(25,1,'一家人的训练日常，就这样走上了网络');
  paper.append(wangFlip(false));
- paragraph(27,0,'动作讲解和知识分享');
+ paragraph(27,0,'训练是服务于生活的','热身、动作教学');
+ paragraph(27,1,'做家务也是一种锻炼');
  decor('wash',true);
- paragraph(27,1,'王阿姨 Channel','交流');
+ paragraph(27,2,'王阿姨 Channel','交流');
  decor('house');
- paragraph(28,0,'能够回答的，我一定会回答。','亲身经历');
+ paragraph(28,0,'能够回答的，我一定会回答。','愿意分享');
  decor('chat',true);
  card('strength',paragraph(29));
  paragraph(29,1,'年纪大了也可以练习力量，改善身体状态');
@@ -191,13 +189,13 @@ function wangStory(person){
  decor('walk',true);
  paper.append(wangFlow());
  decor('talk');
- paragraph(31,0,'深刻','乐趣');
+ paragraph(31);
+ paragraph(31,1);
  comment('bubble','fan',31);
- paragraph(32,0,'新的社交圈','变得年轻');
+ paragraph(32,0,'变得年轻');
  comment('again','fans',32);
- paragraph(33,0,'不太在意','无需刻意包装','有意思','拍什么就发什么。');
+ paragraph(33,0,'“拍什么就发什么。”');
  decor('seed',true);
- paragraph(34,0,'一代代传下去','女性力量崛起，Girls Power。');
- card('finish',paragraph(34,1),'shoe');
+ paragraph(34);
  return shell;
 }

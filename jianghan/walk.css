@@ -1,4 +1,4 @@
-/* Wuhan city girl — chapter one */
+/* Wuhan City Girl — chapter one */
 .art.street-cover{background:#fff0d5}
 .art.street-cover img:first-child{object-position:50% 50%}
 .art.street-cover .cover-host{position:absolute;left:50%;bottom:9%;width:auto;height:64%;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(3px 8px 6px #61301b36)}
@@ -19,17 +19,17 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
 .scroll-paper p+p{margin-top:1.15em}
 .scroll-paper img{width:100%;display:block;height:auto;pointer-events:none}
 .scroll-paper [id]{scroll-margin-top:calc(65px + var(--top))}
-.walk-title{padding:11% 0 5%}
-.walk-title h2{width:86.6%;margin-left:9%}
-.hello{width:54%;margin:2% auto 0;transform-origin:15% 95%}
+.walk-title{padding:0 0 3%}
+.walk-title h2{width:100%;margin:0}
+.hello{width:59.26%;margin:0 0 0 21.11%;transform-origin:15% 95%}
 .avenue,.breakfast,.tour,.lesson,.broadcast,.interlude{position:relative}
 .avenue{margin:-6% 0 -9%}
 .avenue .art-street{mask-image:linear-gradient(transparent,black 14%,black 85%,transparent)}
 .opening,.intro{position:relative;z-index:1}
 .wave,.phone{display:block;position:absolute;transform-origin:center bottom}
-.wave{width:11.21%;left:43.33%;top:37.45%}
+.wave{width:12.87%;left:43.43%;top:34%}
 .play-walk{font:600 clamp(13px,3.1vw,16px) var(--sans);background:#923318ed;color:white;white-space:nowrap;border-radius:40px;box-shadow:0 3px 12px #37190029;padding:0 1.35em}
-.avenue .play-walk{position:absolute;top:69%;left:50%;transform:translateX(-50%)}
+.avenue .play-walk{position:absolute;top:74%;left:50%;transform:translateX(-50%)}
 .play-walk span{font-size:.86em}
 .lights{position:absolute;top:22%;left:42%;width:4px;height:4px;background:#fff6bd;border-radius:50%;box-shadow:45px 17px 3px #fff1b1,77px -16px 3px #fffad7,-51px -8px 6px #fff,-45px 15px 2px #ffd88c,15px -22px 2px #ffd680}
 .interlude{aspect-ratio:1080/335;display:flex;align-items:center}
@@ -39,8 +39,8 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
 .broadcast{margin-top:-2%;mask-image:linear-gradient(transparent,black 17%)}
 .breakfast{isolation:isolate;margin-bottom:-3%}
 .breakfast .art-food{mask-image:linear-gradient(black 87%,transparent)}
-.scroll-paper .art-walker{position:absolute;width:9.45%;right:9.35%;top:1.82%}
-.steam{position:absolute;top:64%;left:28%;width:44%;height:10%;display:flex;justify-content:space-between}
+.scroll-paper .art-walker{position:absolute;width:9.82%;right:10.65%;top:0}
+.steam{position:absolute;top:67%;left:28%;width:44%;height:10%;display:flex;justify-content:space-between}
 .steam i{width:4%;height:43%;border-radius:70% 25%;filter:blur(3px);background:linear-gradient(transparent,#fffeef);opacity:.55}
 .keepsake{display:flex;align-items:center;justify-content:space-between;margin:1% auto 2%}
 .snapshot{width:17.5%;flex:none;cursor:zoom-in;position:relative;display:block}
@@ -50,37 +50,34 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
 .scroll-paper .art-cloud{width:19%;align-self:flex-start}
 .equipment{position:relative;padding-top:13%}
 .equipment .snapshot{position:absolute;z-index:1}
-.snap-sew{top:0;right:0}
 .snap-rig{top:30%;left:5%}
-.equipment .tag{width:63%;background:url(v5/tag.webp?v=tuo6) center/100% 100% no-repeat;padding:7% 6% 8%;text-align:center;white-space:pre-line;line-height:1.55}
+.equipment .tag{width:63%;background:url(plates/tag.webp) center/100% 100% no-repeat;padding:7% 6% 8%;text-align:center;white-space:pre-line;line-height:1.55}
 .team,.english,.wish{display:flow-root;position:relative}
-.team .art-edit{width:12.3%;margin:0 2% 2% auto}
 .team .art-down{width:11.5%;margin:1% 0 2%}
 .team .art-gym{width:11.6%;margin:0 1% 3% auto}
 .lesson{margin-top:-1%}
 .lesson .art-study{mask-image:linear-gradient(transparent,black 10%)}
 .english>p{z-index:1;pointer-events:none}
-.lesson small{position:absolute;top:5%;right:15%;font:600 clamp(12px,3vw,16px) var(--sans);color:#893b21}
+.lesson small{position:absolute;top:12%;right:15%;font:600 clamp(12px,3vw,16px) var(--sans);color:#893b21}
 /* Coordinates of the four paper notes on the 1080 × 1562 study illustration. */
 .notes{position:absolute;inset:0;pointer-events:none}
 .notes button{pointer-events:auto;position:absolute;min-height:0;left:calc(var(--x)*100% / 1080);top:calc(var(--y)*100% / 1562);width:calc(var(--w)*100% / 1080);height:calc(var(--h)*100% / 1562)}
-.notes button:nth-child(1){--x:362;--y:273;--w:124;--h:141}
-.notes button:nth-child(2){--x:509;--y:263;--w:132;--h:151}
-.notes button:nth-child(3){--x:667;--y:252;--w:145;--h:161}
-.notes button:nth-child(4){--x:839;--y:238;--w:147;--h:171}
+.notes button:nth-child(1){--x:360;--y:383;--w:130;--h:149}
+.notes button:nth-child(2){--x:507;--y:373;--w:137;--h:159}
+.notes button:nth-child(3){--x:665;--y:363;--w:147;--h:166}
+.notes button:nth-child(4){--x:837;--y:350;--w:155;--h:176}
 .notes button span{display:grid;place-items:center;position:absolute;inset:0;clip-path:polygon(0 8%,100% 0,100% 98%,0 100%);color:#782f19;background:radial-gradient(circle at 48% 7%,#f8997b 6%,transparent 7%),linear-gradient(130deg,#ffebc6,#ffe4ac);font:600 clamp(11px,3.25vw,20px)/1 var(--serif);white-space:nowrap;opacity:0;transform:rotateY(90deg)}
 .notes [aria-pressed=true] span{opacity:1;transform:none}
 .notes button:focus-visible{outline:2px dashed #a74122;outline-offset:1px}
-.notepaper{position:absolute;bottom:0;left:16%;width:77%;background:url(v5/memo.webp) center/100% 100% no-repeat;padding:6% 4% 4%;z-index:1}
+.notepaper{position:absolute;bottom:0;left:16%;width:77%;background:url(plates/memo.webp) center/100% 100% no-repeat;padding:6% 4% 4%;z-index:1}
 .notepaper p{width:95%;font-size:.93em}
-.tour .art-walker{position:absolute;left:49.9%;top:.68%}
+.tour .art-walker{position:absolute;left:50.09%;top:3.65%}
 .tour .art-tour{mask-image:linear-gradient(black 76%,transparent)}
-.tour{margin-bottom:-63%;pointer-events:none;z-index:-1}
-.english .art-tower{width:12.5%;margin:2% 0 0 1%}
+.tour{margin-bottom:-34%;pointer-events:none;z-index:-1}
+.english .art-tower{width:15%;margin:2% 0 0 1%}
 .english .play-walk{position:relative;display:flex;margin:0 auto}
 .wish{padding:7% 0 9%}
-.wish .art-flower{width:11%;margin:0 2% 1% auto}
-.wish .final-note{width:80%;padding:12% 6% 16%;background:url(v5/final.webp) center/100% 100% no-repeat;text-align:center;white-space:pre-line;line-height:1.6}
+.wish .final-note{width:84%;margin-top:4%;padding:8% 6% 10%;background:url(plates/final.webp) center/100% 100% no-repeat;text-align:center;white-space:pre-line;line-height:1.6}
 @media(max-width:540px){
  .scroll-paper p{width:86%}
  .notepaper{padding:1.8em 4% 1em;left:9%;width:87%}
@@ -93,9 +90,9 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
 .large .scroll-paper .tag,.large .scroll-paper .final-note{white-space:normal;text-wrap:balance}
 .walk .text{padding-top:0}
 .walk .ending:only-child{border-top:0;margin-top:0;padding-top:0}
-#zoom:has(img[src*="jianghan/v5/"]){background:var(--paper)}
-#zoom img[src*="jianghan/v5/"]{width:min(80vw,370px);padding:0 5% 5%}
-#zoom:has(img[src*="jianghan/v5/"]) button{background:var(--paper)}
+#zoom:has(img[src*="jianghan/plates/"]){background:var(--paper)}
+#zoom img[src*="jianghan/plates/"]{width:min(80vw,370px);padding:0 5% 5%}
+#zoom:has(img[src*="jianghan/plates/"]) button{background:var(--paper)}
 
 @media(max-width:374px){
  .large .notepaper{left:3%;width:94%;padding:1.9em 4% 1em}

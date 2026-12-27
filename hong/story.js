@@ -1,12 +1,11 @@
 'use strict';
 
-// Keep the long scroll and the text edition on the same manuscript.
 function hongStory(person){
  const shell=el('div','walk-shell');
  const paper=el('section','silver-paper');
- paper.setAttribute('aria-label','红姐 · 第二人生');
+ paper.setAttribute('aria-label','红姐 · '+person.title);
  shell.append(paper);
- const sizes={"title":[1080,390],"road":[867,52],"phone":[123,185],"step":[73,171],"film":[82,166],"birth":[816,356],"shoot":[1080,2242],"ribbon":[853,350],"comb":[76,104],"portrait":[96,91],"mirror":[65,117],"daughter":[1080,2210],"silver":[204,486],"sad":[284,182],"chat":[123,92],"like":[84,85],"pen":[82,109],"how":[728,634],"family":[110,106],"pics":[157,124],"pair":[99,109],"bloom":[810,393],"ticket":[82,87],"work":[1080,440],"print":[139,137],"life":[1080,528],"bag":[91,78],"mother":[262,678],"girl":[266,675],"album":[83,101],"generations":[150,91]};
+ const sizes={"title":[1080,390],"road":[860,52],"phone":[123,185],"step":[72,171],"film":[86,165],"print":[146,137],"ribbon":[849,347],"birth":[800,361],"silver":[204,486],"chat":[123,92],"sad":[282,180],"portrait":[96,91],"generations":[150,91],"how":[728,634],"comb":[65,117],"ticket":[91,87],"mother":[259,681],"girl":[265,673],"shoot":[1080,2289],"daughter":[1080,2387],"work":[1080,592],"life":[1080,645],"link":[1080,720]};
  function art(key,alt=''){
   const img=el('img','h-'+key);
   [img.width,img.height]=sizes[key];
@@ -14,7 +13,7 @@ function hongStory(person){
   img.decoding='async';
   if(key!=='title')img.loading='lazy';
   const small=['daughter','shoot','work','life'].includes(key)&&matchMedia('(max-width:600px)').matches;
-  img.src='hong/'+key+(small?'-sm':'')+'.webp';
+  img.src='hong/plates/'+key+(small?'-sm':'')+'.webp';
   return img;
  }
  function add(cls,...nodes){
@@ -49,49 +48,39 @@ function hongStory(person){
  }
  const title=el('h2');
  title.append(art('title',person.title));paper.append(title);
- copy(39,0,'原来白发和老去也可以是一种力量','漂亮、自信、保持积极');
+ copy(39,0,'原来白发和老去也可以是一种力量','自信、积极');
  add('h-intro hong-reveal',art('road'),art('film'),art('phone'),art('step'));
- copy(40,0,'出于对她的爱','不想留下遗憾');
- add('h-ends',art('album'),art('generations'));
- copy(41,0,'在爱中慢慢延续下来');
- card('birth',42,0,10);
+ copy(40,0,'不想留下遗憾');
+ add('h-right',art('generations'));
+ copy(41,0,'慢慢延续下来');
+ card('birth',42,0,7);
  const shoot=add('h-camera',art('shoot','女儿在树影下举起手机，给一身黑衣的红姐拍照'));
  hongAlbum(shoot,shell);
  card('ribbon',43,0,7,'第二人生');
  add('h-left',art('comb'));
  copy(44,0,'不太愿意面对');
- copy(45);
+ copy(45,0,'我有点没有办法面对自己完全白头发的样子。');
  add('h-right',art('portrait'));
- copy(45,1,'生活没有标准答案，尽情地做自己吧。');
- add('h-conversation',art('daughter','女儿陪母亲坐着说话，银发从画面中流过'),art('mirror'),art('silver','红姐迈步走在银发上'),art('sad'));
+ copy(45,1,'解开了心结');
+ add('h-conversation',art('daughter','女儿陪母亲坐着说话，银发间嵌着红姐年轻时的照片'),art('silver','红姐迈步走在银发上'),art('sad'));
  paper.querySelector('.h-silver').classList.add('hong-reveal');
- copy(46,0,'质疑','自洽');
+ copy(46);
+ copy(46,1,'群众的眼睛是雪亮的，好评还是居多的。');
+ copy(47,0,'女儿操盘');
  add('h-right',art('chat'));
- copy(46,1,'好评还是居多的');
- add('h-left',art('like'));
- copy(47);
- add('h-right',art('pen'));
  paper.append(hongWorkflow(art));
- add('h-left',art('family'));
- copy(47,1,'顺手');
- add('h-right',art('pics'));
- copy(48,0,'出镜和分享');
- copy(48,1,'乐于参与的日常');
- add('h-left',art('pair'));
- card('bloom',48,2);
  copy(49,0,'新的机会');
  add('h-left',art('ticket'));
  copy(49,1);
  add('h-band hong-reveal',art('work','女儿整理照片，红姐在摄影棚里尝试新造型'));
- copy(49,2,'母亲的兴趣','生活状态','新角色');
+ copy(49,2);
  add('h-right',art('print'));
- copy(50);
- copy(50,1,'打扮自己','积极地安排生活');
- add('h-band hong-reveal',art('life','母女各自享受在咖啡馆读书和休息的时光'));
- copy(51,0,'独立的生活和喜好');
- add('h-left',art('bag'));
- copy(52,0,'爱的见证','几代女性共同的印记');
- add('h-together hong-reveal',art('mother','红姐'),art('girl','挽着母亲同行的女儿'));
+ copy(50,0,'看见、得到认可');
+ copy(50,1,'感到开心');
+ add('h-band hong-reveal',art('life','女儿给绿植浇水，红姐在一旁的画面里喝茶'));
+ copy(51);
+ copy(52,0,'爱的见证','爱与牵挂');
+ add('h-together hong-reveal',art('link'),art('mother','红姐'),art('girl','和母亲并肩同行的女儿'));
  return shell;
 }
 
