@@ -19,13 +19,16 @@ body.large{--font:clamp(22px,1.65vw,26px)}
 .leaf .copy p{font-size:clamp(15px,2.3vh,18px);line-height:1.7}
 /* 长卷正文。首章多一层分组，框内引语、卡片和图表保留各自的排版。 */
 .walk-shell{--prose-size:clamp(17px,4.2vw,24px)}
+@media(min-width:769px) and (pointer:fine){
+ .walk-shell{--accent-weight:900;--accent-stroke:.02em}
+}
 .large .walk-shell{--prose-size:clamp(21px,5.2vw,29px)}
 :is(.walk-shell>section,.scroll-paper>div)>p:is([data-copy],[data-line]):not(.final-note){
  font-size:var(--prose-size);line-height:1.72;
  -webkit-text-size-adjust:100%;text-size-adjust:100%
 }
 :is(.walk-shell>section,.scroll-paper>div)>p:is([data-copy],[data-line]):not(.final-note)>strong{
- font-weight:900;-webkit-text-stroke:.02em currentColor
+ font-weight:var(--accent-weight,700);-webkit-text-stroke:var(--accent-stroke,0) currentColor
 }
 
 .text{width:100%;min-width:0;overflow-wrap:anywhere}

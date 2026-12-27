@@ -39,7 +39,15 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
 .broadcast{margin-top:-2%;mask-image:linear-gradient(transparent,black 17%)}
 .breakfast{isolation:isolate;margin-bottom:-3%}
 .breakfast .art-food{mask-image:linear-gradient(black 87%,transparent)}
-.scroll-paper .art-walker{position:absolute;width:9.82%;right:10.65%;top:0}
+/* The same 1080 × 768 path crosses two scene boundaries, mirrored on the return. Include the 6px outer stroke. */
+.breakfast::before,.tour::before{
+ content:"";position:absolute;top:0;width:calc(100% * 1086 / 1080);aspect-ratio:1086/768;
+ background:url(plates/road-edge.svg) center/contain no-repeat;
+ z-index:1;pointer-events:none
+}
+.breakfast::before{left:calc(-100% / 1080);margin-top:calc(-100% * 31 / 1080)}
+.tour::before{left:0;margin-top:calc(-100% * 133 / 1080);transform:scaleX(-1)}
+.scroll-paper .art-walker{position:absolute;z-index:2;width:9.82%;right:10.65%;top:0}
 .steam{position:absolute;top:67%;left:28%;width:44%;height:10%;display:flex;justify-content:space-between}
 .steam i{width:4%;height:43%;border-radius:70% 25%;filter:blur(3px);background:linear-gradient(transparent,#fffeef);opacity:.55}
 .keepsake{display:flex;align-items:center;justify-content:space-between;margin:1% auto 2%}
@@ -77,8 +85,8 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
 .notepaper p{width:95%;font-size:.93em}
 .tour .art-walker{position:absolute;left:50.09%;top:3.65%}
 .tour .art-tour{mask-image:linear-gradient(black 76%,transparent)}
-.tour{margin-bottom:-34%;pointer-events:none;z-index:-1}
-.english .art-tower{width:15%;margin:2% 0 0 1%}
+.tour{margin-bottom:-34%;pointer-events:none;z-index:0}
+.english .art-tower{position:relative;width:15%;margin:2% 0 0 1%}
 .english .play-walk{position:relative;display:flex;margin:0 auto}
 .wish{padding:7% 0 9%}
 .wish .final-note{width:84%;margin-top:4%;padding:8% 6% 10%;background:url(plates/final.webp) center/100% 100% no-repeat;text-align:center;white-space:pre-line;line-height:1.6}
