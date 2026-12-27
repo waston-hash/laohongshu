@@ -64,7 +64,6 @@ function streetStory(p){
      <div class="notes" role="group" aria-label="点便签看中文">
       ${words.map(([en,cn])=>`<button aria-label="${en}，${cn}" aria-pressed="false"><span>${cn}</span></button>`).join('')}
      </div>
-     <small>点便签看中文</small>
      <div class="notepaper"><p data-copy="13.1"></p></div>
     </div>
     <div class="tour">${art('tour','坨姐在江汉路向两位外国游客介绍武汉')+art('return')}</div>
@@ -120,7 +119,14 @@ function bindStreet(root){
   const img=trigger.querySelector('img');
   enlarge(img.src,img.alt);
  });
- root.querySelectorAll('.notes button').forEach(note=>note.onclick=()=>{
+ const notes=[...root.querySelectorAll('.notes button')];
+ const hint=readingHint('点便签看中文',()=>{
+  const reveal=notes.some(note=>note.getAttribute('aria-pressed')==='false');
+  notes.forEach(note=>note.setAttribute('aria-pressed',String(reveal)));
+ });
+ hint.setAttribute('aria-label','点便签看中文，切换全部便签');
+ root.querySelector('.lesson').prepend(hint);
+ notes.forEach(note=>note.onclick=()=>{
   note.setAttribute('aria-pressed',String(note.getAttribute('aria-pressed')!=='true'));
  });
  streetObserver?.disconnect();

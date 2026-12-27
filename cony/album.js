@@ -113,7 +113,6 @@ function conyPages(art){
    f.setAttribute('aria-hidden',String(i!==index));
   });
   if(index!==old){
-   chime();
    if(!reduce.matches&&turning.animate){
     const flip=[
      {transform:'rotateY(0deg)',filter:'brightness(1)'},
@@ -155,7 +154,7 @@ function addVoices(scene,body){
  const line=el('blockquote','c-answer');
  line.setAttribute('aria-live','polite');
  line.hidden=true;
- scene.append(el('small','c-question','点击气泡读她的话'),line);
+ scene.append(line);
  const topics=[['写作',61],['自由',69],['广告',70],['朋友',71]];
  const bubbles=topics.map(([title,id])=>{
   const quotes=body[id].match(/“[^”]+”/g);
@@ -170,4 +169,10 @@ function addVoices(scene,body){
   scene.append(bubble);
   return bubble;
  });
+ const hint=readingHint('点击气泡读读她的话',()=>{
+  const current=bubbles.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+  bubbles[(current+1)%bubbles.length].click();
+ });
+ hint.classList.add('c-question');
+ scene.append(hint);
 }

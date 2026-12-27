@@ -48,9 +48,9 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
 .snapshot:hover:after,.snapshot:focus-visible:after{background:var(--red);color:white}
 .scroll-paper .art-branch{width:20.6%;align-self:flex-start}
 .scroll-paper .art-cloud{width:19%;align-self:flex-start}
-.equipment{position:relative;padding-top:13%}
+.equipment{position:relative;padding-block:clamp(20px,6.5%,40px)}
 .equipment .snapshot{position:absolute;z-index:1}
-.snap-rig{top:30%;left:5%}
+.snap-rig{top:9%;left:5%}
 .equipment .tag{width:63%;background:url(plates/tag.webp) center/100% 100% no-repeat;padding:7% 6% 8%;text-align:center;white-space:pre-line;line-height:1.55}
 .team,.english,.wish{display:flow-root;position:relative}
 .team .art-down{width:11.5%;margin:1% 0 2%}
@@ -58,7 +58,11 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
 .lesson{margin-top:-1%}
 .lesson .art-study{mask-image:linear-gradient(transparent,black 10%)}
 .english>p{z-index:1;pointer-events:none}
-.lesson small{position:absolute;top:12%;right:15%;font:600 clamp(12px,3vw,16px) var(--sans);color:#893b21}
+.reading-hint{position:absolute;z-index:2;gap:.45em;padding:.5em 1.12em;border-radius:40px;background:#96391e;color:#fff;
+ font:600 clamp(13px,3.4vw,17px)/1.4 var(--sans);white-space:nowrap;box-shadow:0 3px 12px #37190029}
+.reading-hint svg{width:1.25em;height:1.25em}
+.reading-hint:active{filter:brightness(.86)}
+.lesson .reading-hint{top:14%;left:62.5%;transform:translate(-50%,-50%)}
 /* Coordinates of the four paper notes on the 1080 × 1562 study illustration. */
 .notes{position:absolute;inset:0;pointer-events:none}
 .notes button{pointer-events:auto;position:absolute;min-height:0;left:calc(var(--x)*100% / 1080);top:calc(var(--y)*100% / 1562);width:calc(var(--w)*100% / 1080);height:calc(var(--h)*100% / 1562)}
@@ -84,7 +88,7 @@ article.walk{--roll:min(100%,690px);display:block;background:linear-gradient(90d
  .notepaper p{width:95%}
  .wish .final-note{width:91%;padding:1.8em 5% 2.6em;font-size:.94em}
  .equipment .tag{width:68%;padding:1.5em 5% 1.8em;font-size:.91em}
- .snap-rig{left:1%;top:24%}
+ .snap-rig{left:1%}
  .notes button:before{content:"";position:absolute;inset:-5% -6%}
 }
 .large .scroll-paper .tag,.large .scroll-paper .final-note{white-space:normal;text-wrap:balance}

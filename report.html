@@ -28,9 +28,6 @@ header,.bar{position:fixed;left:0;top:0;width:100%;z-index:10;display:flex;align
 header button,.bar button{pointer-events:auto}
 #home{font-weight:bold;letter-spacing:3px;font-size:16px}
 #home svg{color:var(--red);width:23px;height:23px}
-#sound{border:1px solid #80694c69;background:#fff7e46b;border-radius:50%;width:44px;position:relative}
-#sound[aria-pressed=false]:after{content:'';width:24px;height:1.6px;background:currentColor;position:absolute;transform:rotate(-45deg);box-shadow:0 1px #fff9eb}
-#sound[aria-pressed=true]{background:var(--ink);color:#fff}
 #cover,#library{height:100vh;height:100dvh;position:relative;overflow:hidden;min-height:520px}
 #cover{isolation:isolate;background:#f8e6c9}
 .direct-chapter #cover{display:none}
@@ -144,11 +141,11 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
 @media(max-width:365px){body.reading .bar b{display:none}}
 </style>
 <link rel="stylesheet" href="reading.css?v=hint4">
-<link rel="stylesheet" href="jianghan/walk.css?v=chapters4">
+<link rel="stylesheet" href="jianghan/walk.css?v=reader8">
 <link rel="stylesheet" href="film.css?v=read7">
-<link rel="stylesheet" href="wang/power.css?v=chapters4">
+<link rel="stylesheet" href="wang/power.css?v=reader8">
 <link rel="stylesheet" href="hong/story.css?v=chapters4">
-<link rel="stylesheet" href="cony/album.css?v=chapters4">
+<link rel="stylesheet" href="cony/album.css?v=reader8">
 <link rel="stylesheet" href="behind/story.css?v=chapters7">
 <link rel="stylesheet" href="screen/story.css?v=chapters7">
 <link rel="stylesheet" href="spring/story.css?v=chapters7">
@@ -157,10 +154,10 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="icon-book" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15"/></symbol>
 <symbol id="icon-right" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
-<symbol id="icon-sound" viewBox="0 0 24 24"><path d="M3 10v4m4-9v14m5-16v18m5-15v12m4-9v6"/></symbol>
+<symbol id="icon-tap" viewBox="0 0 24 24"><path d="M5 10a5.5 5.5 0 1 1 10.5-2.3M9 14V7.5a1.5 1.5 0 0 1 3 0v4.3l5.7 1.1a2.5 2.5 0 0 1 2 2.8L19 21H10l-5-6a1.6 1.6 0 0 1 2.2-2.2L9 14Z"/></symbol>
 <symbol id="icon-home" viewBox="0 0 24 24"><path d="M3 4h16q2 0 2 2v14H5q-2 0-2-2zM7 4v16m4-11h6"/></symbol>
 </defs></svg>
-<header><button id="home" aria-label="回到封面"><svg><use href="#icon-home"/></svg><span></span></button><button id="outline" aria-haspopup="dialog"><svg><use href="#icon-book"/></svg>目录</button><button id="type" hidden aria-label="放大字号" aria-pressed="false">大</button><button id="sound" aria-pressed="false" aria-label="开启声音"><svg><use href="#icon-sound"/></svg></button><button id="exitReader" title="返回老红书" aria-label="返回老红书"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
+<header><button id="home" aria-label="回到封面"><svg><use href="#icon-home"/></svg><span></span></button><button id="outline" aria-haspopup="dialog"><svg><use href="#icon-book"/></svg>目录</button><button id="type" hidden aria-label="放大字号" aria-pressed="false">大</button><button id="exitReader" title="返回老红书" aria-label="返回老红书"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
 <main id="cover">
   <div class="sky"></div>
   <div class="heading"><div class="eyebrow">走近银发网红</div><h1>镜头内外的晚年</h1><p></p>
@@ -199,14 +196,14 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
 </dialog>
 <dialog id="zoom" aria-label="查看原图"><button class="dismiss" aria-label="关闭原图">关闭 ×</button><img alt=""></dialog>
 <script src="manuscript.js?v=chapters7"></script>
-<script src="jianghan/walk.js?v=chapters4"></script>
-<script src="cony/album.js?v=chapters4"></script>
+<script src="jianghan/walk.js?v=reader8"></script>
+<script src="cony/album.js?v=reader8"></script>
 <script src="hong/story.js?v=chapters4"></script>
-<script src="wang/power.js?v=chapters4"></script>
+<script src="wang/power.js?v=reader8"></script>
 <script src="behind/story.js?v=chapters7"></script>
 <script src="screen/story.js?v=chapters7"></script>
 <script src="spring/story.js?v=chapters7"></script>
-<script src="reader.js?v=covers1"></script>
+<script src="reader.js?v=reader8"></script>
 <script src="film.js?v=read7"></script>
 <script>if(parent!==window && window.BOOK && typeof openPage==='function')parent.postMessage('laohongshu:reader-ready','*')</script>
 </body>

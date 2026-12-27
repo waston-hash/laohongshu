@@ -46,7 +46,7 @@ article.cony{background:linear-gradient(90deg,#ede6e4,#fbf4e6 50%,#ede6e4)}
 .cony-paper [data-line="74"]{white-space:pre-line}
 .c-reply,.c-suitcase,.c-gift{justify-content:flex-end;padding:1% 5% 2%}
 .c-reply img{width:23%;aspect-ratio:275/171}
-.c-voices{aspect-ratio:1080/1351;margin:19% 0 9%}
+.c-voices{aspect-ratio:1080/1351;margin:max(19%,78px) 0 9%}
 .c-voices .c-people{width:17%;top:-7%;left:1%}
 .c-voices .c-mobile{width:11%;bottom:-4%;left:2%}
 .c-alone{margin:4% auto 5%;width:80%;background:url(plates/island.webp) center / 100% 100% no-repeat;padding:7% 5% 9%}
@@ -68,8 +68,7 @@ article.cony{background:linear-gradient(90deg,#ede6e4,#fbf4e6 50%,#ede6e4)}
 }
 
 /* The dialogue targets follow the original illustration coordinates. */
-.c-question{position:absolute;font:600 clamp(12px,3.25vw,17px)/1.5 var(--sans);color:#64416c;white-space:nowrap}
-.c-question{top:-9%;right:7%}
+.c-question{bottom:104%;left:50%;transform:translateX(-50%);background:#684571}
 .c-bubble{position:absolute;transform:translate(-50%,-50%);color:#392d4c;font:600 clamp(13px,3.4vw,20px) var(--serif);letter-spacing:.07em;width:17%;height:7%;border-radius:50%}
 .c-bubble:nth-of-type(1){left:21.7%;top:17%;width:21%}
 .c-bubble:nth-of-type(2){left:80.4%;top:7.3%;width:25%}

@@ -2,7 +2,7 @@
 
 const $=s=>document.querySelector(s), B=window.BOOK, pages=B.pages, last=pages.length-1;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let page=0,mode='',sound=false,ctx,observer,turn=0;
+let page=0,mode='',observer,turn=0;
 function el(tag,cl,text){
  const e=document.createElement(tag);
  if(cl)e.className=cl;
@@ -25,30 +25,17 @@ function chapterCover(p){
 function label(p,i){
  return '第'+'一二三四五六七'[i]+'章　'+(i<4?p.name+' · ':'')+p.role;
 }
-function chime(){
- if(!sound||!ctx)return;
- const t=ctx.currentTime;
- const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.32),ctx.sampleRate);
- const a=buffer.getChannelData(0);
- for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/a.length)*.1;
- const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter();src.buffer=buffer;filter.type='bandpass';
- filter.frequency.setValueAtTime(500,t);filter.frequency.exponentialRampToValueAtTime(4100,t+.3);
- src.connect(filter).connect(ctx.destination);src.start();
+function readingHint(label,onClick){
+ const hint=button(label,onClick,false);
+ hint.className='reading-hint';
+ hint.insertAdjacentHTML('afterbegin','<svg aria-hidden="true"><use href="#icon-tap"/></svg>');
+ return hint;
 }
-$('#sound').onclick=async()=>{
- try{
-  if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
-  await ctx.resume();sound=!sound;
-  $('#sound').setAttribute('aria-pressed',String(sound));
-  $('#sound').setAttribute('aria-label',sound?'关闭翻页声':'开启翻页声');chime();
- }catch(e){$('#sound').hidden=true}
-};
 function show(target){
  streetObserver?.disconnect();mode=target;
  if(target==='cover')document.documentElement.classList.remove('direct-chapter');
  document.querySelectorAll('video').forEach(v=>v.pause());
  $('#type').hidden=target!=='story';
- $('#sound').hidden=target==='story';
  $('#outline').hidden=target==='cover';
  document.querySelectorAll('main').forEach(m=>m.hidden=m.id!==target);
  document.body.classList.toggle('reading',target==='story');
@@ -71,7 +58,7 @@ function openPage(i,animate=true){
  if(mode==='library'&&i===page&&animate)return;
  const oldPage=page,leaves=$('#leaves'),old=leaves.lastElementChild;
  const flip=animate&&mode==='library'&&old&&!reduce.matches;
- if(animate)chime();page=i;show('library');observer?.disconnect();
+ page=i;show('library');observer?.disconnect();
  const token=++turn;
  const p=pages[i],leaf=el('section','leaf'),copy=el('div','copy');
  copy.append(el('div','kicker',label(p,i)),el('h2','',p.title),el('p','',p.intro));
@@ -157,7 +144,7 @@ const inserts={
 };
 const scrollStories=[window.streetStory,window.wangStory,window.hongStory,window.conyStory,window.behindStory,window.screenStory,window.springStory];
 function read(i){
- const p=pages[i];page=i;chime();show('story');
+ const p=pages[i];page=i;show('story');
  $('.bar b').textContent=number(i+1)+' / 07';
  const article=$('article'),text=el('div','text');
  article.classList.add('walk');
@@ -190,8 +177,8 @@ function progress(){
  const len=document.documentElement.scrollHeight-innerHeight;
  $('#progress').style.transform='scaleX('+Math.min(1,len>0?Math.max(0,scrollY/len):1)+')';
 }
-function back(){chime();openPage(page,false)}
-function home(){observer?.disconnect();chime();show('cover')}
+function back(){openPage(page,false)}
+function home(){observer?.disconnect();show('cover')}
 document.title=B.title+'｜'+B.series;
 const compactCover=matchMedia('(max-width:600px)');
 function chooseCover(){
