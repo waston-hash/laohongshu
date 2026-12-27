@@ -1,7 +1,7 @@
 /* 王阿姨 — a flowing manuscript with individually positioned PSD scenes. */
 .w-paper{
  --denim:#355981;--brick:#a54231;position:relative;isolation:isolate;overflow:hidden;
- padding-bottom:1.35em;color:#231f1d;background:var(--paper);font:600 clamp(17px,4.2vw,24px)/1.72 var(--serif)
+ padding-bottom:2.4em;color:#231f1d;background:var(--paper);font:600 clamp(17px,4.2vw,24px)/1.72 var(--serif)
 }
 .large .w-paper{font-size:clamp(21px,5.2vw,29px)}
 .w-paper img,.w-bakery img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
