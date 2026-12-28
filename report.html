@@ -122,7 +122,7 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
 </style>
 <link rel="stylesheet" href="reading.css?v=road1">
 <link rel="stylesheet" href="jianghan/walk.css?v=road1">
-<link rel="stylesheet" href="film.css?v=retire1">
+<link rel="stylesheet" href="film.css?v=filmfirst2">
 <link rel="stylesheet" href="wang/power.css?v=wangspace3">
 <link rel="stylesheet" href="hong/story.css?v=ring1">
 <link rel="stylesheet" href="cony/album.css?v=reader8">
@@ -140,7 +140,30 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
 <header><button id="home" aria-label="回到封面"><svg><use href="#icon-home"/></svg><span></span></button><button id="outline" aria-haspopup="dialog"><svg><use href="#icon-book"/></svg>目录</button><button id="type" hidden aria-label="放大字号" aria-pressed="false">大</button><button id="exitReader" title="返回老红书" aria-label="返回老红书"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
 <main id="cover">
   <div class="sky"></div>
-  <div class="heading"><div class="eyebrow">走近银发网红</div><h1><img src="fast/retirement-title.webp" width="1740" height="716" alt="退休之后，在屏幕前重新“入场”"></h1></div>
+  <div class="heading"><div class="eyebrow">走近银发网红</div><h1 aria-label="退休之后，在屏幕前重新“入场”">
+      <svg viewBox="0 0 1120 326" aria-hidden="true">
+        <defs>
+          <image id="cover-lettering" href="fast/cover-lettering.png" width="1294" height="354"/>
+          <filter id="cover-ink" color-interpolation-filters="sRGB">
+            <feColorMatrix values="0 0 0 0 .067  0 0 0 0 .239  0 0 0 0 .224  -1.17 0 0 1.17 0"/>
+          </filter>
+          <filter id="cover-red" color-interpolation-filters="sRGB">
+            <feColorMatrix values="0 0 0 0 .718  0 0 0 0 .192  0 0 0 0 .11  -1.17 0 0 1.17 0"/>
+          </filter>
+          <clipPath id="title-top"><rect x="227" width="666" height="141"/></clipPath>
+          <clipPath id="title-bottom"><rect x="4" y="152" width="708" height="148"/></clipPath>
+          <clipPath id="title-accent"><rect x="713" y="134" width="402" height="159"/></clipPath>
+        </defs>
+        <!-- Keep the supplied lettering upright. Scale each line and the quoted phrase separately. -->
+        <g clip-path="url(#title-top)"><use href="#cover-lettering" transform="translate(-206 -92) scale(1.25)" filter="url(#cover-ink)"/></g>
+        <g clip-path="url(#title-bottom)"><use href="#cover-lettering" x="-120" y="-41" filter="url(#cover-ink)"/></g>
+        <g clip-path="url(#title-accent)">
+          <use href="#cover-lettering" transform="translate(-297 -102) scale(1.21)" filter="url(#cover-red)"/>
+          <use href="#cover-lettering" transform="translate(-294 -102) scale(1.21)" filter="url(#cover-red)"/>
+        </g>
+        <path fill="#dc7533" d="M751 313Q903 276 1086 293l-29 3 40 4Q900 292 762 324l12-8-25 5 11-7Z"/>
+      </svg>
+    </h1></div>
   <div class="cover-actions">
     <button id="watch" aria-label="观看纪录短片，6分57秒" aria-haspopup="dialog" aria-controls="cinema">
       <img src="fast/film.webp" loading="lazy" alt="" width="768" height="432">

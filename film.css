@@ -14,7 +14,7 @@
 .eyebrow{font-size:clamp(14px,min(1.6vw,2.6dvh),24px);letter-spacing:.22em;color:#99381f;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:.7em}
 .eyebrow:before,.eyebrow:after{content:'';width:1.65em;height:1px;background:currentColor}
 #cover h1{margin:clamp(10px,2.4dvh,30px) auto 0}
-#cover h1 img{display:block;width:100%;height:auto}
+#cover h1>svg{display:block;width:100%;height:auto;stroke:none}
 .cover-actions{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,4.5dvh,52px);margin-top:clamp(14px,3.7dvh,44px);animation-delay:.2s}
 #start{min-height:clamp(46px,7dvh,57px);font-size:clamp(16px,2.5dvh,21px);letter-spacing:3px;padding-inline:1.6em}
 #watch{display:block;position:relative;overflow:hidden;isolation:isolate;margin:0;width:min(35vw,48vh,460px);width:min(35vw,48dvh,460px);aspect-ratio:2.16/1;border:4px solid #fff8e7;border-radius:4px;background:#163c38;box-shadow:0 0 0 1px #76573640,0 5px 14px #55381e38;color:#fff9e9}
@@ -33,31 +33,30 @@
  .sky{height:calc(52vw * 4 / 3);bottom:0;margin-block:auto;transform-origin:right center;mask-image:linear-gradient(90deg,transparent,#000 12%),linear-gradient(transparent,#000 3% 89%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 }
 @media(max-aspect-ratio:1/1){
- #cover{padding:calc(var(--top) + 51px) 0 0;background:linear-gradient(#fff4e2,#fde8d5 40%);justify-content:flex-start}
- .heading{width:min(92%,44dvh);flex:none}
+ #cover{padding:calc(var(--top) + 53px) 0 0;background:linear-gradient(#fff4e2,#fde8d5 46%);justify-content:flex-start}
+ .heading{width:min(92%,48dvh);flex:none}
  .eyebrow{font-size:clamp(13px,1.9dvh,21px)}
- #cover h1{margin-top:1.1dvh}
- .sky{position:relative;order:1;flex:1;min-height:0;inset:auto;height:auto;width:min(100%,51dvh);margin-top:1.3dvh;
-  background:none;mask-image:none;transform-origin:center bottom}
- .sky:before{content:'';display:block;height:100%;aspect-ratio:3/4;max-width:100%;margin:auto;
-  background:var(--hero) center bottom/contain no-repeat;
-  mask-image:linear-gradient(transparent,#000 3% 79%,transparent),linear-gradient(90deg,transparent,#000 8% 97%,transparent);
+ #cover h1{margin-top:clamp(10px,1.7dvh,22px)}
+ .cover-actions{display:contents;animation:none}
+ #watch{flex:none;width:min(67vw,36dvh,380px);margin-top:clamp(13px,2.3dvh,28px)}
+ .sky{position:relative;order:1;flex:1;min-height:0;inset:auto;height:auto;width:100%;margin-top:1.6dvh;
+  background:none;mask-image:none;transform-origin:center top}
+ .sky:before{content:'';display:block;height:100%;aspect-ratio:.86;max-width:100%;margin:auto;
+  background:var(--hero) center top/100% auto no-repeat;
+  mask-image:linear-gradient(transparent,#000 4% 79%,transparent),linear-gradient(90deg,transparent,#000 8% 97%,transparent);
   -webkit-mask-composite:source-in;mask-composite:intersect}
- .cover-actions{order:2;flex:none;flex-direction:row;justify-content:center;gap:4vw;width:100%;margin:0 0 calc(var(--foot) + 1.2dvh)}
- #watch{width:min(41vw,20dvh,216px);border-width:2px}
- #watch .film-play{width:23%;top:40%}
- #watch time,#watch .film-label{font-size:clamp(10px,2.8vw,14px);letter-spacing:0}
- #start{font-size:clamp(15px,4.3vw,20px);letter-spacing:2px;gap:6px;padding-inline:4vw}
+ #start{position:absolute;bottom:calc(var(--foot) + 2.8%);min-height:clamp(46px,7dvh,56px);font-size:clamp(17px,5vw,21px)}
 }
-@media(min-aspect-ratio:1/1) and (max-height:550px){
+@media(orientation:landscape) and (max-height:550px){
  #cover{min-height:315px;padding-top:calc(var(--top) + 44px)}
- .heading{width:min(100%,90dvh)}
+ .heading{width:min(100%,73dvh)}
  .eyebrow{font-size:13px}
- .cover-actions{flex-direction:row;gap:2vw}
- #watch{width:min(22vw,40dvh);border-width:2px}
- #watch time,#watch .film-label{font-size:10px;letter-spacing:0}
- #watch .film-play{width:24%;top:40%}
- #start{font-size:15px;letter-spacing:1px;min-height:44px;padding-inline:10px;gap:4px}
+ #cover h1{margin-top:1.5dvh}
+ .cover-actions{margin-top:3dvh;gap:3dvh}
+ #watch{width:min(36vw,46dvh);border-width:2px}
+ #watch time,#watch .film-label{font-size:clamp(10px,2.8dvh,13px);letter-spacing:0}
+ #watch .film-play{width:22%;top:40%}
+ #start{font-size:15px;letter-spacing:1px;min-height:44px;padding-inline:16px;gap:6px}
 }
 #cinema{width:min(96vw,1100px,calc((100vh - 124px)*16/9));width:min(96vw,1100px,calc((100dvh - 124px)*16/9));max-width:98vw;max-height:98vh;max-height:98dvh;background:#102c2b;color:#fff8e3;border:1px solid #e7cc9255;border-radius:8px;box-shadow:0 14px 72px #0006}
 #cinema::backdrop{background:#081818ed;backdrop-filter:blur(7px)}
