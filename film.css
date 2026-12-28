@@ -1,6 +1,23 @@
-/* The film still sits in the space between the title and the portrait. */
-#cover .heading{top:max(calc(var(--top) + 55px),11%)}
-#watch{display:block;position:relative;overflow:hidden;isolation:isolate;margin:clamp(12px,2.5vh,30px) auto 0;width:min(67vw,35vh,350px);width:min(67vw,35dvh,350px);aspect-ratio:2.16/1;border:4px solid #fff8e7;border-radius:4px;background:#163c38;box-shadow:0 0 0 1px #76573640,0 5px 14px #55381e38;color:#fff9e9}
+/* The title, illustration and film share the page without covering any faces. */
+#cover{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:calc(var(--top) + 44px) 49% var(--foot) 2%;
+ background:radial-gradient(ellipse at 27% 42%,#fff7e6,#fde8d5 70%)
+}
+.sky{
+ position:absolute;z-index:-1;right:0;top:0;width:min(52%,84dvh);height:100%;
+ background:var(--hero) center top/100% auto no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#000 13%);transform-origin:right top
+}
+.heading,.cover-actions{animation:arrive .75s both}
+.heading{width:min(100%,78dvh,860px)}
+.eyebrow{font-size:clamp(14px,min(1.6vw,2.6dvh),24px);letter-spacing:.22em;color:#99381f;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:.7em}
+.eyebrow:before,.eyebrow:after{content:'';width:1.65em;height:1px;background:currentColor}
+#cover h1{margin:clamp(10px,2.4dvh,30px) auto 0}
+#cover h1 img{display:block;width:100%;height:auto}
+.cover-actions{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,4.5dvh,52px);margin-top:clamp(14px,3.7dvh,44px);animation-delay:.2s}
+#start{min-height:clamp(46px,7dvh,57px);font-size:clamp(16px,2.5dvh,21px);letter-spacing:3px;padding-inline:1.6em}
+#watch{display:block;position:relative;overflow:hidden;isolation:isolate;margin:0;width:min(35vw,48vh,460px);width:min(35vw,48dvh,460px);aspect-ratio:2.16/1;border:4px solid #fff8e7;border-radius:4px;background:#163c38;box-shadow:0 0 0 1px #76573640,0 5px 14px #55381e38;color:#fff9e9}
 #watch img,#watch:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 4%;z-index:-2;transition:transform .6s}
 #watch:after{content:"";z-index:-1;background:linear-gradient(transparent 45%,#091e20bb)}
 .film-play{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(34px,5.6vh,54px);aspect-ratio:1;border:1px solid #fffae7;background:#163e3bcc;border-radius:50%;box-shadow:0 2px 10px #25120930;transition:background .2s}
@@ -9,21 +26,38 @@
 .film-label{left:5%;font-size:clamp(13px,3.4vw,16px);font-weight:700;letter-spacing:2px}
 #watch time{right:5%;font:500 clamp(12px,2.8vw,14px)/1 var(--sans);letter-spacing:.05em;font-variant-numeric:tabular-nums}
 @media(hover:hover){#watch:hover img{transform:scale(1.045)}#watch:hover .film-play{background:var(--red)}}
-@media(max-aspect-ratio:4/5){
- #cover h1{font-size:min(12vw,7.1vh,76px);font-size:min(12vw,7.1dvh,76px)}
+@media(min-aspect-ratio:21/13){
+ .sky{right:calc(24.5vw - 42dvh);mask-image:linear-gradient(90deg,transparent,#000 13% 95%,transparent)}
 }
-@media(min-aspect-ratio:4/5){
- #cover .heading{top:max(calc(var(--top) + 58px),17%)}
- #watch{width:min(35vw,51vh,460px);width:min(35vw,51dvh,460px);margin-top:clamp(15px,4vh,42px)}
- #cover .begin{top:75%}
+@media(max-aspect-ratio:75/52){
+ .sky{height:calc(52vw * 4 / 3);bottom:0;margin-block:auto;transform-origin:right center;mask-image:linear-gradient(90deg,transparent,#000 12%),linear-gradient(transparent,#000 3% 89%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 }
-@media(min-aspect-ratio:4/5) and (max-height:640px){
- #cover .heading{top:70px}
- #cover .begin{top:72%}
- #watch{margin-top:12px;width:min(36vw,242px)}
- #cover h1{font-size:min(6.5vw,46px)}
- #cover .eyebrow{font-size:15px}
- #start{padding-inline:18px;min-height:46px;font-size:17px}
+@media(max-aspect-ratio:1/1){
+ #cover{padding:calc(var(--top) + 51px) 0 0;background:linear-gradient(#fff4e2,#fde8d5 40%);justify-content:flex-start}
+ .heading{width:min(92%,44dvh);flex:none}
+ .eyebrow{font-size:clamp(13px,1.9dvh,21px)}
+ #cover h1{margin-top:1.1dvh}
+ .sky{position:relative;order:1;flex:1;min-height:0;inset:auto;height:auto;width:min(100%,51dvh);margin-top:1.3dvh;
+  background:none;mask-image:none;transform-origin:center bottom}
+ .sky:before{content:'';display:block;height:100%;aspect-ratio:3/4;max-width:100%;margin:auto;
+  background:var(--hero) center bottom/contain no-repeat;
+  mask-image:linear-gradient(transparent,#000 3% 79%,transparent),linear-gradient(90deg,transparent,#000 8% 97%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+ .cover-actions{order:2;flex:none;flex-direction:row;justify-content:center;gap:4vw;width:100%;margin:0 0 calc(var(--foot) + 1.2dvh)}
+ #watch{width:min(41vw,20dvh,216px);border-width:2px}
+ #watch .film-play{width:23%;top:40%}
+ #watch time,#watch .film-label{font-size:clamp(10px,2.8vw,14px);letter-spacing:0}
+ #start{font-size:clamp(15px,4.3vw,20px);letter-spacing:2px;gap:6px;padding-inline:4vw}
+}
+@media(min-aspect-ratio:1/1) and (max-height:550px){
+ #cover{min-height:315px;padding-top:calc(var(--top) + 44px)}
+ .heading{width:min(100%,90dvh)}
+ .eyebrow{font-size:13px}
+ .cover-actions{flex-direction:row;gap:2vw}
+ #watch{width:min(22vw,40dvh);border-width:2px}
+ #watch time,#watch .film-label{font-size:10px;letter-spacing:0}
+ #watch .film-play{width:24%;top:40%}
+ #start{font-size:15px;letter-spacing:1px;min-height:44px;padding-inline:10px;gap:4px}
 }
 #cinema{width:min(96vw,1100px,calc((100vh - 124px)*16/9));width:min(96vw,1100px,calc((100dvh - 124px)*16/9));max-width:98vw;max-height:98vh;max-height:98dvh;background:#102c2b;color:#fff8e3;border:1px solid #e7cc9255;border-radius:8px;box-shadow:0 14px 72px #0006}
 #cinema::backdrop{background:#081818ed;backdrop-filter:blur(7px)}
@@ -41,14 +75,4 @@
  #cinema{width:min(98vw,calc((100dvh - 54px)*16/9))}
  .film-foot{display:none}
  .film-head{min-height:44px}
-}
-@media(orientation:landscape) and (max-height:519px){
- #cover{min-height:315px}
- #cover .heading{top:max(55px,var(--top))}
- #cover .eyebrow{font-size:13px}
- #cover h1{font-size:min(6.2vw,9.4dvh);margin:.18em auto}
- #watch{width:min(35vw,51dvh);margin-top:8px}
- #cover .begin{bottom:3%;top:auto}
- #start{font-size:16px;min-height:42px}
- .sky{background-position:50% 83%}
 }

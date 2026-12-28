@@ -1,8 +1,8 @@
 window.BOOK = {
-  "title": "镜头内外的晚年",
+  "title": "退休之后，在屏幕前重新“入场”",
   "subtitle": "走近银发网红",
   "series": "走近银发网红",
-  "cover": "ill-cover.webp",
+  "cover": "fast/retirement.webp",
   "pages": [
     {
       "name": "坨姐",

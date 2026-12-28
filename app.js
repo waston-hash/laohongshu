@@ -146,7 +146,7 @@ function openReport(){
  if(active)backHome()
  beforeReport=scrollY
  reportFrame=$('#reportFrame')||mountReport()
- document.title='镜头内外的晚年 · 老红书'
+ document.title='退休之后，在屏幕前重新“入场” · 老红书'
  document.documentElement.classList.add('report-open')
  $('#home').inert=true
 }

@@ -180,15 +180,8 @@ function progress(){
 function back(){openPage(page,false)}
 function home(){observer?.disconnect();show('cover')}
 document.title=B.title+'｜'+B.series;
-const compactCover=matchMedia('(max-width:600px)');
-function chooseCover(){
- const src=compactCover.matches&&B.cover==='ill-cover.webp'?'fast/cover.webp':B.cover;
- $('.sky').style.setProperty('--hero','url("'+src+'")');
-}
-chooseCover();
-compactCover.addEventListener?.('change',chooseCover);
-$('h1').textContent=B.title;$('.eyebrow').textContent=B.subtitle;
-$('.heading p').textContent='';
+$('.sky').style.setProperty('--hero','url("'+B.cover+'")');
+$('.eyebrow').textContent=B.subtitle;
 function exitReader(){if(parent===window){location.href='./index.html';return}parent.postMessage('laohongshu:close-report','*')}
 $('#exitReader').onclick=exitReader;
 $('#home').onclick=()=>mode==='cover'?exitReader():home();$('#back').onclick=back;
