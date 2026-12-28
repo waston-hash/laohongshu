@@ -131,7 +131,14 @@ function hongAlbum(scene,shell){
 function hongWorkflow(art){
  const flow=el('figure','h-ring hong-reveal');
  flow.setAttribute('aria-label','女儿的创作流程');
- flow.append(art('how'));
+ const diagram=art('how');
+ // Only hide the diagram before entry if the reader can trigger and animate it.
+ if('IntersectionObserver' in window && !reduce.matches && window.CSS?.registerProperty &&
+    CSS.supports('mask-image','conic-gradient(black, transparent)')){
+  flow.classList.add('h-sweep');
+  diagram.loading='eager';
+ }
+ flow.append(diagram);
  for(const step of ['选题','拍摄','修图','剪辑','发布']){
   flow.append(el('span','',step));
  }
