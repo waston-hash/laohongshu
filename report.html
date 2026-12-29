@@ -129,6 +129,39 @@ body.reading .bar b{overflow:hidden;text-overflow:ellipsis;max-width:calc(100% -
 <link rel="stylesheet" href="behind/story.css?v=chapters7">
 <link rel="stylesheet" href="screen/story.css?v=bodytext1">
 <link rel="stylesheet" href="spring/story.css?v=chapters7">
+<style>
+/* Desktop only. Both parts of the film move with the cover's existing slow zoom.
+   The strip meets the portrait at (934,598) on the 1662 x 764 layout. */
+@media (min-width:960px) and (min-height:551px) and (orientation:landscape),
+       (min-width:768px) and (pointer:fine) and (hover:hover) and (orientation:landscape) {
+ #cover .sky{
+  --portrait:min(52vw,84dvh);
+  --gutter:max(0px,calc(24.5vw - 42dvh));
+  --join:calc(100% - var(--portrait) - var(--gutter));
+  inset:0;width:100%;height:100%;margin:0;
+  background:none;
+  mask-image:linear-gradient(transparent calc(78.27% - var(--portrait) * .93146),#000 calc(78.27% - var(--portrait) * .90));
+  transform-origin:var(--join) 78.27%;
+ }
+ #cover .sky:before,#cover .sky:after{content:"";position:absolute;pointer-events:none}
+ #cover .sky:before{
+  z-index:1;right:var(--gutter);top:calc(78.27% - var(--portrait) * .93146);
+  width:var(--portrait);height:calc(var(--portrait) * 4 / 3);
+  background:var(--hero) center/100% 100% no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 13% 95%,transparent),linear-gradient(90deg,transparent,#000 10%);
+  mask-size:100% 100%,15.58% 30.14%;mask-position:0 0,0 bottom;mask-repeat:no-repeat;
+ }
+ #cover .sky:after{
+  inset:0 auto 0 0;width:calc(var(--join) * 1000 / 934);
+  mask-image:linear-gradient(90deg,#000 96%,transparent);
+  background:url("fast/film-sweep-a.svg") 0 0/100% 100% no-repeat;
+ }
+ #cover .heading,#cover .cover-actions{position:relative;top:-2.2dvh}
+}
+@media (min-width:768px) and (orientation:landscape) and (max-aspect-ratio:21/13){
+ #cover .sky:before{mask-image:linear-gradient(90deg,transparent,#000 13%),linear-gradient(90deg,transparent,#000 10%)}
+}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
